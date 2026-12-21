@@ -22,7 +22,6 @@
         overflow: hidden;
     }
 
-    /* Белый фон (включается после рассыпания) — мгновенно, без переходов */
     body.white { background: #ffffff; }
 
     /* ================= ФОН (без затемнения) ================= */
@@ -51,16 +50,19 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
+        /* Было justify-content: center — теперь приподнимаем блок выше центра */
+        justify-content: flex-start;
+        padding-top: 14vh;       /* ← регулирует высоту: меньше = выше */
         gap: 45px;
-        padding: 24px;
+        padding-left: 24px;
+        padding-right: 24px;
         text-align: center;
         transition: opacity 0.35s ease;
     }
 
     .screen.hide { opacity: 0; pointer-events: none; }
 
-    /* Текст — просто белый, без свечений, теней и градиентов */
+    /* Текст — просто белый */
     .title {
         font-size: clamp(28px, 6vw, 68px);
         font-weight: 700;
@@ -174,7 +176,6 @@
         const img = new Image();
 
         img.onload = () => {
-            /* --- 1. Отрисовать полное изображение в буфер (cover) --- */
             const off = document.createElement('canvas');
             off.width  = W;
             off.height = H;
@@ -187,8 +188,6 @@
             const dy = (H - dh) / 2;
             octx.drawImage(img, dx, dy, dw, dh);
 
-            /* --- 2. Нарезать буфер на мелкие кусочки --- */
-            // Адаптивный размер: ~35-40px кусочек, но не меньше ~20 строк/столбцов
             const cols = Math.max(24, Math.round(W / 38));
             const rows = Math.max(20, Math.round(H / 38));
             const pieceW = W / cols;
@@ -211,8 +210,8 @@
                     const speed = 9 + Math.random() * 15;
 
                     pieces.push({
-                        sx: px, sy: py, sw: pieceW, sh: pieceH, // исходный квадрат
-                        x: px,  y: py,                          // текущая позиция
+                        sx: px, sy: py, sw: pieceW, sh: pieceH,
+                        x: px,  y: py,
                         vx: (ddx / dist) * speed * (0.6 + Math.random() * 0.8),
                         vy: (ddy / dist) * speed * (0.6 + Math.random() * 0.8) - 4,
                         rot: 0,
@@ -223,18 +222,15 @@
                 }
             }
 
-            /* --- 3. Показать все осколки на исходных местах (идентично фону) --- */
             for (const p of pieces) {
                 ctx.drawImage(off, p.sx, p.sy, p.sw, p.sh, p.x, p.y, p.sw, p.sh);
             }
 
-            /* --- 4. Теперь можно спрятать обычный фон: canvas его перекрывает --- */
-            document.body.classList.add('white');   // под canvas уже белый фон
+            document.body.classList.add('white');
             bgEl.style.display = 'none';
 
-            /* --- 5. Анимация рассыпания --- */
             const start    = performance.now();
-            const duration = 1.8; // секунд полёта одного осколка
+            const duration = 1.8;
 
             function animate(now) {
                 const t = (now - start) / 1000;
@@ -245,17 +241,15 @@
                 for (const p of pieces) {
                     const localT = t - p.delay;
 
-                    // ещё не начал лететь — рисуем на месте
                     if (localT < 0) {
                         ctx.drawImage(off, p.sx, p.sy, p.sw, p.sh, p.x, p.y, p.sw, p.sh);
                         anyAlive = true;
                         continue;
                     }
 
-                    // физика
                     p.x   += p.vx;
                     p.y   += p.vy;
-                    p.vy  += 0.65;                    // гравитация
+                    p.vy  += 0.65;
                     p.rot += p.vrot;
                     p.alpha = Math.max(0, 1 - localT / duration);
 
@@ -277,7 +271,7 @@
                 if (anyAlive) {
                     requestAnimationFrame(animate);
                 } else {
-                    canvas.remove(); // остаётся чистый белый фон
+                    canvas.remove();
                 }
             }
 
@@ -285,7 +279,6 @@
         };
 
         img.onerror = () => {
-            // Если картинка почему-то не загрузилась — просто белый экран
             document.body.classList.add('white');
             bgEl.style.display = 'none';
             canvas.remove();
