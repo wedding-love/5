@@ -3,30 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Приглашение на праздник</title>
+<title>Приглашение</title>
 <style>
     /* ================= ШРИФТ ================= */
     @font-face {
-        font-family: 'Montserrat Alternates';
-        src: url('ofont.ru_Montserrat Alternates.ttf') format('truetype');
+        font-family: 'PF Hellenica Serif Pro';
+        src: url('ofont.ru_PF Hellenica Serif Pro.ttf') format('truetype');
         font-display: swap;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { height: 100%; }
+    html, body { height: 100%; width: 100%; }
 
     body {
-        font-family: 'Montserrat Alternates', 'Segoe UI', sans-serif;
-        background: #ffffff;
+        font-family: 'PF Hellenica Serif Pro', Georgia, serif;
+        background: #1a1a2e;
         color: #fff;
         overflow: hidden;
         -webkit-tap-highlight-color: transparent;
     }
 
-    /* ================= ОРИГИНАЛЬНЫЙ ФОН ================= */
+    /* ================= ОРИГИНАЛЬНЫЙ ФОН (заполняет всё) ================= */
     .bg {
         position: fixed;
         inset: 0;
+        background-color: #1a1a2e;          /* подстраховка, если PNG с прозрачностью */
         background-image: url("Замок Золушки в рассветном сиянии.png");
         background-size: cover;
         background-position: center;
@@ -44,12 +45,14 @@
     .final-bg {
         position: fixed;
         inset: 0;
+        background-color: #1a1a2e;
         background-image: url("Изображение.jpeg");
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
         z-index: 1;
         opacity: 0;
+        transition: opacity 0.1s ease;
     }
 
     .final-bg.show { opacity: 1; }
@@ -128,42 +131,46 @@
 
     .btn:active { transform: translateY(0) scale(1); }
 
-    /* ================= ФИНАЛЬНЫЙ ТЕКСТ ================= */
+    /* ================= ФИНАЛЬНЫЙ ТЕКСТ (поднят в начало экрана) ================= */
     .final-content {
         position: fixed;
         inset: 0;
-        z-index: 3;
+        z-index: 20;                        /* выше canvas, чтобы текст был виден во время осколков */
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
-        gap: clamp(24px, 5vh, 70px);
+        justify-content: flex-start;
+        padding-top: 5vh;                   /* поднято в начало экрана */
+        gap: clamp(14px, 2.5vh, 36px);
         text-align: center;
-        padding: 24px;
+        padding-left: 12px;
+        padding-right: 12px;
         pointer-events: none;
         color: #ffffff;
     }
 
-    /* Имена: плавно слева направо */
+    /* Имена: строго на одной линии, плавно слева направо, БЫСТРО */
     .names {
-        font-size: clamp(36px, 8vw, 100px);
+        font-size: clamp(20px, 6.5vw, 90px);
         font-weight: 700;
-        letter-spacing: 2px;
-        text-shadow: 0 4px 30px rgba(0, 0, 0, 0.55);
+        letter-spacing: 0.04em;
+        white-space: nowrap;                /* всегда одна строка */
+        text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
         opacity: 0;
         transform: translateX(-60vw);
-        transition: opacity 3s ease-out, transform 3s ease-out;
+        transition: opacity 1.5s ease-out, transform 1.5s ease-out;
     }
 
-    /* Дата: плавно справа налево, медленнее */
+    /* Дата: строго на одной линии, плавно справа налево, чуть медленнее */
     .date {
-        font-size: clamp(24px, 5vw, 56px);
+        font-size: clamp(18px, 5vw, 60px);
         font-weight: 700;
-        letter-spacing: 6px;
-        text-shadow: 0 4px 30px rgba(0, 0, 0, 0.55);
+        letter-spacing: 0.12em;
+        white-space: nowrap;
+        text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
         opacity: 0;
         transform: translateX(60vw);
-        transition: opacity 4s ease-out, transform 4s ease-out;
+        transition: opacity 2s ease-out, transform 2s ease-out;
     }
 
     .final-content.show .names,
@@ -215,8 +222,6 @@
         started = true;
 
         screen.classList.add('hide');
-
-        // Небольшая пауза, чтобы экран с текстом/кнопкой успел плавно исчезнуть
         setTimeout(shatterBackground, 400);
     });
 
@@ -288,7 +293,7 @@
                 }
             }
 
-            /* ---- 3. Показать осколки на исходных местах ---- */
+            /* ---- 3. Показать осколки на исходных местах (перекрывают весь экран) ---- */
             for (const p of pieces) {
                 ctx.drawImage(off, p.sx, p.sy, p.sw, p.sh, p.x, p.y, p.sw, p.sh);
             }
@@ -297,7 +302,10 @@
             bgEl.style.display = 'none';
             finalBg.classList.add('show');
 
-            /* ---- 5. Медленная анимация ---- */
+            /* ---- 5. Текст появляется СРАЗУ (одновременно с началом осколков) ---- */
+            showFinalTexts();
+
+            /* ---- 6. Медленная анимация осколков ---- */
             const start        = performance.now();
             const FLIGHT_TIME  = 4.2;
             const GRAVITY      = 0.22;
@@ -347,7 +355,6 @@
                     requestAnimationFrame(animate);
                 } else {
                     canvas.remove();
-                    setTimeout(showFinalTexts, 250);
                 }
             }
 
