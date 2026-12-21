@@ -7,8 +7,8 @@
 <style>
     /* ================= ШРИФТ ================= */
     @font-face {
-        font-family: 'Briolin';
-        src: url('ofont.ru_Briolin.ttf') format('truetype');
+        font-family: 'SecessionLight';
+        src: url('ofont.ru_SecessionLight.ttf') format('truetype');
         font-display: swap;
     }
 
@@ -16,7 +16,7 @@
     html, body { height: 100%; width: 100%; }
 
     body {
-        font-family: 'Briolin', Georgia, serif;
+        font-family: 'SecessionLight', Georgia, serif;
         background: #1a1a2e;
         color: #fff;
         overflow: hidden;
@@ -41,7 +41,7 @@
         to   { transform: scale(1.08); }
     }
 
-    /* ================= НОВЫЙ ФОН (появляется после осколков) ================= */
+    /* ================= НОВЫЙ ФОН ================= */
     .final-bg {
         position: fixed;
         inset: 0;
@@ -140,8 +140,8 @@
         flex-direction: column;
         align-items: center;
         justify-content: flex-start;
-        padding-top: 5vh;
-        gap: clamp(14px, 2.5vh, 36px);
+        padding-top: 12vh;              /* ← опущено ниже (было 5vh) */
+        gap: clamp(18px, 3vh, 48px);    /* увеличен промежуток */
         text-align: center;
         padding-left: 12px;
         padding-right: 12px;
