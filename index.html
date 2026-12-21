@@ -9,21 +9,11 @@
     @font-face {
         font-family: 'Montserrat Alternates';
         src: url('ofont.ru_Montserrat Alternates.ttf') format('truetype');
-        font-weight: 400;
-        font-style: normal;
         font-display: swap;
     }
 
-    /* ================= СБРОС ================= */
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-    }
-
-    html, body {
-        height: 100%;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
 
     body {
         font-family: 'Montserrat Alternates', 'Segoe UI', sans-serif;
@@ -32,7 +22,10 @@
         overflow: hidden;
     }
 
-    /* ================= ФОН ================= */
+    /* Белый фон (включается после рассыпания) — мгновенно, без переходов */
+    body.white { background: #ffffff; }
+
+    /* ================= ФОН (без затемнения) ================= */
     .bg {
         position: fixed;
         inset: 0;
@@ -40,23 +33,13 @@
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
-        z-index: -2;
+        z-index: 0;
         animation: slowZoom 25s ease-in-out infinite alternate;
     }
 
     @keyframes slowZoom {
         from { transform: scale(1); }
-        to   { transform: scale(1.12); }
-    }
-
-    .overlay {
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        background: radial-gradient(circle at center,
-                    rgba(0, 0, 0, 0.20) 0%,
-                    rgba(0, 0, 0, 0.55) 60%,
-                    rgba(0, 0, 0, 0.80) 100%);
+        to   { transform: scale(1.08); }
     }
 
     /* ================= ГЛАВНЫЙ ЭКРАН ================= */
@@ -72,46 +55,35 @@
         gap: 45px;
         padding: 24px;
         text-align: center;
-        transition: opacity 0.6s ease, transform 0.6s ease;
+        transition: opacity 0.35s ease;
     }
 
-    .screen.hide {
-        opacity: 0;
-        transform: scale(1.06);
-        pointer-events: none;
-    }
+    .screen.hide { opacity: 0; pointer-events: none; }
 
+    /* Текст — просто белый, без свечений, теней и градиентов */
     .title {
         font-size: clamp(28px, 6vw, 68px);
         font-weight: 700;
         line-height: 1.25;
         letter-spacing: 1.5px;
-        text-shadow: 0 6px 34px rgba(0, 0, 0, 0.75);
+        color: #ffffff;
         opacity: 0;
         animation: fadeUp 1.2s ease 0.3s forwards;
     }
 
-    .title span {
-        display: block;
-        background: linear-gradient(135deg, #ffd89b, #ff7e5f);
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        color: transparent;
-    }
+    .title span { display: block; color: #ffffff; }
 
     @keyframes fadeUp {
         from { opacity: 0; transform: translateY(35px); }
         to   { opacity: 1; transform: translateY(0); }
     }
 
-    /* Обёртка нужна, чтобы анимация появления не мешала hover-эффекту кнопки */
     .btn-wrap {
         opacity: 0;
         animation: fadeUp 1.2s ease 0.9s forwards;
     }
 
-    /* ================= КНОПКА ================= */
+    /* ================= КНОПКА (небесно-голубая) ================= */
     .btn {
         position: relative;
         overflow: hidden;
@@ -123,32 +95,28 @@
         border: none;
         border-radius: 60px;
         cursor: pointer;
-        color: #fff;
-        background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
-        box-shadow: 0 12px 32px rgba(255, 126, 95, 0.45);
+        color: #ffffff;
+        background: linear-gradient(135deg, #87CEEB 0%, #56CCF2 45%, #2F80ED 100%);
+        box-shadow: 0 12px 32px rgba(86, 204, 242, 0.45);
         transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
     }
 
     .btn:hover {
         transform: translateY(-4px) scale(1.05);
-        box-shadow: 0 20px 45px rgba(255, 126, 95, 0.65);
-        filter: brightness(1.08);
+        box-shadow: 0 20px 45px rgba(86, 204, 242, 0.65);
+        filter: brightness(1.06);
     }
 
-    .btn:active {
-        transform: translateY(-1px) scale(1.02);
-    }
+    .btn:active { transform: translateY(-1px) scale(1.02); }
 
     .btn::after {
         content: '';
         position: absolute;
-        top: 0;
-        left: -130%;
-        width: 60%;
-        height: 100%;
+        top: 0; left: -130%;
+        width: 60%; height: 100%;
         background: linear-gradient(120deg,
                     transparent,
-                    rgba(255, 255, 255, 0.65),
+                    rgba(255, 255, 255, 0.7),
                     transparent);
         transform: skewX(-22deg);
         animation: shine 3.5s ease-in-out infinite;
@@ -159,119 +127,172 @@
         55%, 100% { left: 140%; }
     }
 
-    /* ================= ЭКРАН ПОСЛЕ НАЖАТИЯ ================= */
-    .reveal {
+    /* ================= CANVAS ДЛЯ ОСКОЛКОВ ================= */
+    .shatter-canvas {
         position: fixed;
         inset: 0;
-        z-index: 2;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 30px;
-        padding: 24px;
-        text-align: center;
-        opacity: 0;
-        visibility: hidden;
-        transform: scale(0.96);
-        transition: opacity 0.7s ease, transform 0.7s ease, visibility 0.7s;
+        z-index: 20;
+        pointer-events: none;
     }
-
-    .reveal.show {
-        opacity: 1;
-        visibility: visible;
-        transform: scale(1);
-    }
-
-    .card {
-        max-width: 620px;
-        padding: 45px 40px;
-        border-radius: 28px;
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
-    }
-
-    .card h2 {
-        font-size: clamp(22px, 4vw, 40px);
-        font-weight: 700;
-        margin-bottom: 18px;
-        background: linear-gradient(135deg, #ffd89b, #ff7e5f);
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-    }
-
-    .card p {
-        font-size: clamp(15px, 2vw, 19px);
-        line-height: 1.7;
-        color: rgba(255, 255, 255, 0.9);
-    }
-
-    .btn--back {
-        background: rgba(255, 255, 255, 0.12);
-        border: 1px solid rgba(255, 255, 255, 0.35);
-        box-shadow: none;
-        padding: 14px 44px;
-        font-size: clamp(14px, 1.8vw, 18px);
-    }
-
-    .btn--back:hover {
-        background: rgba(255, 255, 255, 0.22);
-        box-shadow: 0 10px 30px rgba(255, 255, 255, 0.15);
-    }
-
-    .btn--back::after { display: none; }
 </style>
 </head>
 <body>
 
-    <!-- Фон и затемнение -->
-    <div class="bg"></div>
-    <div class="overlay"></div>
+    <div class="bg" id="bg"></div>
 
-    <!-- Первый экран -->
     <main class="screen" id="screen">
         <h1 class="title">
             Вы приглашены<span>на праздник</span>
         </h1>
-
         <div class="btn-wrap">
             <button class="btn" id="openBtn">Открыть</button>
         </div>
     </main>
 
-    <!-- Экран, который открывается по кнопке -->
-    <section class="reveal" id="reveal">
-        <div class="card">
-            <h2>Добро пожаловать!</h2>
-            <p>
-                Мы рады сообщить, что вы приглашены на праздник.<br>
-                Ждём вас — будет весело и незабываемо!
-            </p>
-        </div>
-        <button class="btn btn--back" id="backBtn">Назад</button>
-    </section>
-
 <script>
-    const screen  = document.getElementById('screen');
-    const reveal  = document.getElementById('reveal');
-    const openBtn = document.getElementById('openBtn');
-    const backBtn = document.getElementById('backBtn');
+    const IMG_SRC  = '2026-12-21 20.07.54.jpg';
+    const bgEl     = document.getElementById('bg');
+    const screen   = document.getElementById('screen');
+    const openBtn  = document.getElementById('openBtn');
 
-    // Открытие приглашения
     openBtn.addEventListener('click', () => {
         screen.classList.add('hide');
-        reveal.classList.add('show');
+        shatterBackground();
     });
 
-    // Возврат назад
-    backBtn.addEventListener('click', () => {
-        reveal.classList.remove('show');
-        screen.classList.remove('hide');
-    });
+    function shatterBackground() {
+        const W = window.innerWidth;
+        const H = window.innerHeight;
+
+        const canvas = document.createElement('canvas');
+        canvas.className = 'shatter-canvas';
+        canvas.width  = W;
+        canvas.height = H;
+        document.body.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+
+        const img = new Image();
+
+        img.onload = () => {
+            /* --- 1. Отрисовать полное изображение в буфер (cover) --- */
+            const off = document.createElement('canvas');
+            off.width  = W;
+            off.height = H;
+            const octx = off.getContext('2d');
+
+            const scale = Math.max(W / img.width, H / img.height);
+            const dw = img.width  * scale;
+            const dh = img.height * scale;
+            const dx = (W - dw) / 2;
+            const dy = (H - dh) / 2;
+            octx.drawImage(img, dx, dy, dw, dh);
+
+            /* --- 2. Нарезать буфер на мелкие кусочки --- */
+            // Адаптивный размер: ~35-40px кусочек, но не меньше ~20 строк/столбцов
+            const cols = Math.max(24, Math.round(W / 38));
+            const rows = Math.max(20, Math.round(H / 38));
+            const pieceW = W / cols;
+            const pieceH = H / rows;
+
+            const cx = W / 2;
+            const cy = H / 2;
+            const pieces = [];
+
+            for (let y = 0; y < rows; y++) {
+                for (let x = 0; x < cols; x++) {
+                    const px = x * pieceW;
+                    const py = y * pieceH;
+                    const pcx = px + pieceW / 2;
+                    const pcy = py + pieceH / 2;
+
+                    const ddx = pcx - cx;
+                    const ddy = pcy - cy;
+                    const dist = Math.sqrt(ddx * ddx + ddy * ddy) || 1;
+                    const speed = 9 + Math.random() * 15;
+
+                    pieces.push({
+                        sx: px, sy: py, sw: pieceW, sh: pieceH, // исходный квадрат
+                        x: px,  y: py,                          // текущая позиция
+                        vx: (ddx / dist) * speed * (0.6 + Math.random() * 0.8),
+                        vy: (ddy / dist) * speed * (0.6 + Math.random() * 0.8) - 4,
+                        rot: 0,
+                        vrot: (Math.random() - 0.5) * 0.45,
+                        alpha: 1,
+                        delay: Math.random() * 0.15
+                    });
+                }
+            }
+
+            /* --- 3. Показать все осколки на исходных местах (идентично фону) --- */
+            for (const p of pieces) {
+                ctx.drawImage(off, p.sx, p.sy, p.sw, p.sh, p.x, p.y, p.sw, p.sh);
+            }
+
+            /* --- 4. Теперь можно спрятать обычный фон: canvas его перекрывает --- */
+            document.body.classList.add('white');   // под canvas уже белый фон
+            bgEl.style.display = 'none';
+
+            /* --- 5. Анимация рассыпания --- */
+            const start    = performance.now();
+            const duration = 1.8; // секунд полёта одного осколка
+
+            function animate(now) {
+                const t = (now - start) / 1000;
+                ctx.clearRect(0, 0, W, H);
+
+                let anyAlive = false;
+
+                for (const p of pieces) {
+                    const localT = t - p.delay;
+
+                    // ещё не начал лететь — рисуем на месте
+                    if (localT < 0) {
+                        ctx.drawImage(off, p.sx, p.sy, p.sw, p.sh, p.x, p.y, p.sw, p.sh);
+                        anyAlive = true;
+                        continue;
+                    }
+
+                    // физика
+                    p.x   += p.vx;
+                    p.y   += p.vy;
+                    p.vy  += 0.65;                    // гравитация
+                    p.rot += p.vrot;
+                    p.alpha = Math.max(0, 1 - localT / duration);
+
+                    if (p.alpha > 0) {
+                        anyAlive = true;
+                        ctx.save();
+                        ctx.globalAlpha = p.alpha;
+                        ctx.translate(p.x + p.sw / 2, p.y + p.sh / 2);
+                        ctx.rotate(p.rot);
+                        ctx.drawImage(
+                            off,
+                            p.sx, p.sy, p.sw, p.sh,
+                            -p.sw / 2, -p.sh / 2, p.sw, p.sh
+                        );
+                        ctx.restore();
+                    }
+                }
+
+                if (anyAlive) {
+                    requestAnimationFrame(animate);
+                } else {
+                    canvas.remove(); // остаётся чистый белый фон
+                }
+            }
+
+            requestAnimationFrame(animate);
+        };
+
+        img.onerror = () => {
+            // Если картинка почему-то не загрузилась — просто белый экран
+            document.body.classList.add('white');
+            bgEl.style.display = 'none';
+            canvas.remove();
+        };
+
+        img.src = IMG_SRC;
+    }
 </script>
 
 </body>
