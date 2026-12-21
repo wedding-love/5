@@ -50,9 +50,8 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        /* Было justify-content: center — теперь приподнимаем блок выше центра */
         justify-content: flex-start;
-        padding-top: 14vh;       /* ← регулирует высоту: меньше = выше */
+        padding-top: 14vh;
         gap: 45px;
         padding-left: 24px;
         padding-right: 24px;
@@ -62,7 +61,6 @@
 
     .screen.hide { opacity: 0; pointer-events: none; }
 
-    /* Текст — просто белый */
     .title {
         font-size: clamp(28px, 6vw, 68px);
         font-weight: 700;
@@ -85,7 +83,7 @@
         animation: fadeUp 1.2s ease 0.9s forwards;
     }
 
-    /* ================= КНОПКА (небесно-голубая) ================= */
+    /* ================= КНОПКА ================= */
     .btn {
         position: relative;
         overflow: hidden;
@@ -176,6 +174,7 @@
         const img = new Image();
 
         img.onload = () => {
+            /* ---- 1. Буфер с полным изображением (cover) ---- */
             const off = document.createElement('canvas');
             off.width  = W;
             off.height = H;
@@ -188,8 +187,10 @@
             const dy = (H - dh) / 2;
             octx.drawImage(img, dx, dy, dw, dh);
 
-            const cols = Math.max(24, Math.round(W / 38));
-            const rows = Math.max(20, Math.round(H / 38));
+            /* ---- 2. Нарезка на МЕЛКИЕ кусочки (~22px) ---- */
+            const TARGET = 22;                                // размер кусочка в px
+            const cols = Math.max(30, Math.round(W / TARGET));
+            const rows = Math.max(24, Math.round(H / TARGET));
             const pieceW = W / cols;
             const pieceH = H / rows;
 
@@ -207,21 +208,25 @@
                     const ddx = pcx - cx;
                     const ddy = pcy - cy;
                     const dist = Math.sqrt(ddx * ddx + ddy * ddy) || 1;
-                    const speed = 9 + Math.random() * 15;
+
+                    // Медленнее и мягче
+                    const speed = 2.5 + Math.random() * 5.5;
 
                     pieces.push({
                         sx: px, sy: py, sw: pieceW, sh: pieceH,
                         x: px,  y: py,
-                        vx: (ddx / dist) * speed * (0.6 + Math.random() * 0.8),
-                        vy: (ddy / dist) * speed * (0.6 + Math.random() * 0.8) - 4,
+                        vx: (ddx / dist) * speed * (0.6 + Math.random() * 0.7),
+                        vy: (ddy / dist) * speed * (0.6 + Math.random() * 0.7) - 1.2,
                         rot: 0,
-                        vrot: (Math.random() - 0.5) * 0.45,
+                        vrot: (Math.random() - 0.5) * 0.18,   // медленное вращение
                         alpha: 1,
-                        delay: Math.random() * 0.15
+                        // Волна задержек от центра к краям — эффект «рассыпания»
+                        delay: (dist / Math.max(W, H)) * 0.9 + Math.random() * 0.25
                     });
                 }
             }
 
+            /* ---- 3. Показать осколки на исходных местах ---- */
             for (const p of pieces) {
                 ctx.drawImage(off, p.sx, p.sy, p.sw, p.sh, p.x, p.y, p.sw, p.sh);
             }
@@ -229,8 +234,10 @@
             document.body.classList.add('white');
             bgEl.style.display = 'none';
 
-            const start    = performance.now();
-            const duration = 1.8;
+            /* ---- 4. Медленная анимация ---- */
+            const start        = performance.now();
+            const FLIGHT_TIME  = 4.2;   // сек — сколько живёт один осколок
+            const GRAVITY      = 0.22;  // слабее — падает плавнее
 
             function animate(now) {
                 const t = (now - start) / 1000;
@@ -242,16 +249,24 @@
                     const localT = t - p.delay;
 
                     if (localT < 0) {
+                        // ещё не полетел — на прежнем месте
                         ctx.drawImage(off, p.sx, p.sy, p.sw, p.sh, p.x, p.y, p.sw, p.sh);
                         anyAlive = true;
                         continue;
                     }
 
+                    // Плавное затухание скорости со временем (drag)
+                    p.vx  *= 0.994;
+                    p.vy  *= 0.994;
+                    p.vy  += GRAVITY;
+
                     p.x   += p.vx;
                     p.y   += p.vy;
-                    p.vy  += 0.65;
                     p.rot += p.vrot;
-                    p.alpha = Math.max(0, 1 - localT / duration);
+
+                    // Плавное исчезновение: сначала держится, потом тает
+                    const lifeRatio = localT / FLIGHT_TIME;
+                    p.alpha = Math.max(0, 1 - Math.pow(lifeRatio, 1.6));
 
                     if (p.alpha > 0) {
                         anyAlive = true;
