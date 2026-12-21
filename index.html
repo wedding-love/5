@@ -16,7 +16,7 @@
     html {
         height: 100%;
         width: 100%;
-        overflow: hidden;           /* скролл выключен до открытия приглашения */
+        overflow: hidden;
     }
 
     html.revealed {
@@ -73,7 +73,6 @@
 
     .screen.hide { opacity: 0; pointer-events: none; }
 
-    /* Заголовок — чуть больше */
     .title {
         font-size: clamp(24px, 4.5vw, 68px);
         font-weight: 400;
@@ -95,7 +94,7 @@
         animation: fadeUp 1.2s ease 0.9s forwards;
     }
 
-    /* ================= КНОПКА (размер НЕ меняем) ================= */
+    /* ================= КНОПКА ================= */
     .btn {
         font-family: inherit;
         font-size: clamp(15px, 2vw, 20px);
@@ -163,7 +162,6 @@
         color: #ffffff;
     }
 
-    /* Имена — чуть больше */
     .names {
         font-size: clamp(34px, 6vw, 86px);
         font-weight: 400;
@@ -175,7 +173,6 @@
         transition: opacity 1.5s ease-out, transform 1.5s ease-out;
     }
 
-    /* Дата — чуть больше */
     .date {
         font-size: clamp(28px, 5.5vw, 76px);
         font-weight: 400;
@@ -193,12 +190,12 @@
         transform: translateX(0);
     }
 
-    /* ---- БЕЛЫЙ БЛОК (только по высоте контента) ---- */
+    /* ---- БЕЛЫЙ БЛОК ---- */
     .white-block {
         position: relative;
         width: 100%;
         background: #ffffff;
-        color: #87CEEB;
+        color: #5BA8D4;               /* чуть темнее небесно-голубой */
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -208,27 +205,40 @@
         gap: clamp(24px, 4vh, 56px);
     }
 
-    /* Заголовок — чуть больше */
     .white-block h2 {
         font-family: 'SecessionLight', Georgia, serif;
         font-size: clamp(28px, 4.5vw, 64px);
         font-weight: 400;
         letter-spacing: 0.03em;
-        color: #87CEEB;
+        color: #5BA8D4;
         line-height: 1.2;
         margin: 0;
     }
 
-    /* Абзац — чуть больше */
     .white-block p {
         font-family: 'SecessionLight', Georgia, serif;
         font-size: clamp(18px, 2.2vw, 30px);
         font-weight: 400;
         line-height: 1.55;
-        color: #87CEEB;
+        color: #5BA8D4;
         max-width: 900px;
         margin: 0;
     }
+
+    /* ---- АНИМАЦИЯ ПОЯВЛЕНИЯ ТЕКСТА СНИЗУ ВВЕРХ ---- */
+    .reveal-up {
+        opacity: 0;
+        transform: translateY(48px);
+        transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+    }
+
+    .reveal-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .reveal-up.delay-1 { transition-delay: 0.15s; }
+    .reveal-up.delay-2 { transition-delay: 0.30s; }
 
     /* ---- ФОТО С АНИМАЦИЕЙ ИЗ КУСОЧКОВ ---- */
     .gallery-photo {
@@ -277,8 +287,8 @@
         </section>
 
         <section class="white-block">
-            <h2>Дорогие близкие!</h2>
-            <p>В этот важный для нас день мы хотим разделить с вами нашу радость и приглашаем вас стать частью самого счастливого события в нашей жизни — дня нашей свадьбы. Ваше присутствие согреет этот праздник и сделает его по-настоящему тёплым и незабываемым!</p>
+            <h2 class="reveal-up" id="wbTitle">Дорогие близкие!</h2>
+            <p class="reveal-up delay-1" id="wbText">В этот важный для нас день мы хотим разделить с вами нашу радость и приглашаем вас стать частью самого счастливого события в нашей жизни — дня нашей свадьбы. Ваше присутствие согреет этот праздник и сделает его по-настоящему тёплым и незабываемым!</p>
             <div class="gallery-photo" id="galleryPhoto">
                 <img src="Глянцевая дата из жидкого стекла.png" alt="Дата свадьбы" id="galleryImg">
             </div>
@@ -302,6 +312,11 @@
         started = true;
 
         screen.classList.add('hide');
+
+        /* Скролл включаем СРАЗУ — без задержки */
+        document.documentElement.classList.add('revealed');
+        revealSection.classList.add('show');
+
         setTimeout(shatterBackground, 400);
     });
 
@@ -424,9 +439,6 @@
                     requestAnimationFrame(animate);
                 } else {
                     canvas.remove();
-                    setTimeout(() => {
-                        document.documentElement.classList.add('revealed');
-                    }, 200);
                 }
             }
 
@@ -437,9 +449,6 @@
             bgEl.style.display = 'none';
             revealSection.classList.add('show');
             canvas.remove();
-            setTimeout(() => {
-                document.documentElement.classList.add('revealed');
-            }, 200);
         };
 
         img.src = IMG_SRC;
@@ -567,6 +576,27 @@
         }
 
         requestAnimationFrame(animate);
+    }
+
+    /* ================= ПОЯВЛЕНИЕ ТЕКСТА СНИЗУ ВВЕРХ ================= */
+    if ('IntersectionObserver' in window) {
+        const textObserver = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    textObserver.unobserve(entry.target);
+                }
+            }
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.reveal-up').forEach(el => {
+            textObserver.observe(el);
+        });
+    } else {
+        /* Fallback для старых браузеров */
+        document.querySelectorAll('.reveal-up').forEach(el => {
+            el.classList.add('visible');
+        });
     }
 </script>
 
