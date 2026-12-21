@@ -77,11 +77,11 @@
 
     .screen.hide { opacity: 0; pointer-events: none; }
 
-    /* Заголовок — В ОДНУ СТРОКУ, шрифт ×2 */
+    /* Заголовок — В ОДНУ СТРОКУ, крупнее */
     .title {
-        font-size: clamp(36px, 8.4vw, 112px);
+        font-size: clamp(40px, 9vw, 140px);
         font-weight: 400;
-        line-height: 1.2;
+        line-height: 1.15;
         letter-spacing: 0.02em;
         color: #ffffff;
         white-space: nowrap;
@@ -99,13 +99,13 @@
         animation: fadeUp 1.2s ease 0.9s forwards;
     }
 
-    /* ================= КНОПКА (размер шрифта НЕ меняем) ================= */
+    /* ================= КНОПКА (крупнее) ================= */
     .btn {
         font-family: inherit;
-        font-size: clamp(15px, 2vw, 20px);
+        font-size: clamp(22px, 3.2vw, 38px);
         font-weight: 400;
         letter-spacing: 0.5px;
-        padding: 18px 52px;
+        padding: 22px 64px;
         border: 2px solid #ffffff;
         border-radius: 60px;
         cursor: pointer;
@@ -133,7 +133,7 @@
 
     .btn:active { transform: translateY(0) scale(1); }
 
-    /* ================= ФИНАЛЬНЫЙ ТЕКСТ (шрифт ×2) ================= */
+    /* ================= ФИНАЛЬНЫЙ ТЕКСТ (ОЧЕНЬ крупный) ================= */
     .final-content {
         position: fixed;
         inset: 0;
@@ -152,7 +152,7 @@
     }
 
     .names {
-        font-size: clamp(48px, 15vw, 216px);
+        font-size: clamp(64px, 20vw, 300px);   /* ОЧЕНЬ крупно */
         font-weight: 400;
         letter-spacing: 0.04em;
         white-space: nowrap;
@@ -163,7 +163,7 @@
     }
 
     .date {
-        font-size: clamp(44px, 12vw, 152px);
+        font-size: clamp(56px, 16vw, 220px);   /* ОЧЕНЬ крупно */
         font-weight: 400;
         letter-spacing: 0.12em;
         white-space: nowrap;
