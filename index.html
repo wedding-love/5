@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Приглашение</title>
 <style>
-    /* ================= ШРИФТ ================= */
     @font-face {
         font-family: 'SecessionLight';
         src: url('ofont.ru_SecessionLight.ttf') format('truetype');
@@ -23,7 +22,12 @@
         -webkit-tap-highlight-color: transparent;
     }
 
-    /* ================= ОРИГИНАЛЬНЫЙ ФОН ================= */
+    body.revealed {
+        overflow-y: auto;
+        scroll-behavior: smooth;
+    }
+
+    /* ================= ПЕРВЫЙ ФОН ================= */
     .bg {
         position: fixed;
         inset: 0;
@@ -41,28 +45,11 @@
         to   { transform: scale(1.08); }
     }
 
-    /* ================= НОВЫЙ ФОН ================= */
-    .final-bg {
+    /* ================= ПЕРВЫЙ ЭКРАН ================= */
+    .screen {
         position: fixed;
         inset: 0;
-        background-color: #1a1a2e;
-        background-image: url("Изображение.jpeg");
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        z-index: 1;
-        opacity: 0;
-        transition: opacity 0.1s ease;
-    }
-
-    .final-bg.show { opacity: 1; }
-
-    /* ================= ГЛАВНЫЙ ЭКРАН ================= */
-    .screen {
-        position: relative;
         z-index: 2;
-        height: 100vh;
-        height: 100dvh;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -77,7 +64,6 @@
 
     .screen.hide { opacity: 0; pointer-events: none; }
 
-    /* Заголовок — В ОДНУ СТРОКУ, крупнее */
     .title {
         font-size: clamp(40px, 9vw, 140px);
         font-weight: 400;
@@ -99,13 +85,13 @@
         animation: fadeUp 1.2s ease 0.9s forwards;
     }
 
-    /* ================= КНОПКА (крупнее) ================= */
+    /* ================= КНОПКА (вернули исходный размер) ================= */
     .btn {
         font-family: inherit;
-        font-size: clamp(22px, 3.2vw, 38px);
+        font-size: clamp(15px, 2vw, 20px);
         font-weight: 400;
         letter-spacing: 0.5px;
-        padding: 22px 64px;
+        padding: 18px 52px;
         border: 2px solid #ffffff;
         border-radius: 60px;
         cursor: pointer;
@@ -133,26 +119,43 @@
 
     .btn:active { transform: translateY(0) scale(1); }
 
-    /* ================= ФИНАЛЬНЫЙ ТЕКСТ (ОЧЕНЬ крупный) ================= */
-    .final-content {
-        position: fixed;
-        inset: 0;
-        z-index: 20;
+    /* ================= REVEAL SECTION ================= */
+    .reveal-section {
+        position: relative;
+        z-index: 1;
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .reveal-section.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* ---- ФОТО-БЛОК (100vh) ---- */
+    .photo-block {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        background-color: #1a1a2e;
+        background-image: url("Изображение.jpeg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: flex-start;
-        padding-top: 10vh;
+        padding-top: 12vh;
         gap: clamp(18px, 3vh, 48px);
         text-align: center;
         padding-left: 12px;
         padding-right: 12px;
-        pointer-events: none;
         color: #ffffff;
     }
 
     .names {
-        font-size: clamp(64px, 20vw, 300px);   /* ОЧЕНЬ крупно */
+        font-size: clamp(64px, 20vw, 300px);
         font-weight: 400;
         letter-spacing: 0.04em;
         white-space: nowrap;
@@ -163,7 +166,7 @@
     }
 
     .date {
-        font-size: clamp(56px, 16vw, 220px);   /* ОЧЕНЬ крупно */
+        font-size: clamp(56px, 16vw, 220px);
         font-weight: 400;
         letter-spacing: 0.12em;
         white-space: nowrap;
@@ -173,13 +176,93 @@
         transition: opacity 2s ease-out, transform 2s ease-out;
     }
 
-    .final-content.show .names,
-    .final-content.show .date {
+    .reveal-section.show .names,
+    .reveal-section.show .date {
         opacity: 1;
         transform: translateX(0);
     }
 
-    /* ================= CANVAS ДЛЯ ОСКОЛКОВ ================= */
+    .scroll-hint {
+        position: absolute;
+        bottom: 3vh;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: clamp(28px, 3vw, 44px);
+        color: #ffffff;
+        opacity: 0.75;
+        animation: bounce 2s ease-in-out infinite;
+        pointer-events: none;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateX(-50%) translateY(0); }
+        50%      { transform: translateX(-50%) translateY(12px); }
+    }
+
+    /* ---- БЕЛЫЙ БЛОК ---- */
+    .white-block {
+        position: relative;
+        width: 100%;
+        min-height: 100vh;
+        background: #ffffff;
+        color: #87CEEB;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 10vh 24px;
+        gap: clamp(32px, 5vh, 80px);
+    }
+
+    .white-block h2 {
+        font-family: 'SecessionLight', Georgia, serif;
+        font-size: clamp(44px, 7.5vw, 120px);
+        font-weight: 400;
+        letter-spacing: 0.03em;
+        color: #87CEEB;
+        line-height: 1.2;
+        margin: 0;
+    }
+
+    .white-block p {
+        font-family: 'SecessionLight', Georgia, serif;
+        font-size: clamp(26px, 3.5vw, 52px);
+        font-weight: 400;
+        line-height: 1.55;
+        color: #87CEEB;
+        max-width: 1100px;
+        margin: 0;
+    }
+
+    /* ---- ФОТО С АНИМАЦИЕЙ ИЗ КУСОЧКОВ ---- */
+    .gallery-photo {
+        position: relative;
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .gallery-photo img {
+        display: block;
+        width: 100%;
+        height: auto;
+        opacity: 0;
+    }
+
+    .gallery-photo.revealed img {
+        opacity: 1;
+    }
+
+    .gallery-photo canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+
+    /* ================= CANVAS ОСКОЛКОВ ================= */
     .shatter-canvas {
         position: fixed;
         inset: 0;
@@ -191,7 +274,6 @@
 <body>
 
     <div class="bg" id="bg"></div>
-    <div class="final-bg" id="finalBg"></div>
 
     <main class="screen" id="screen">
         <h1 class="title">Вы получили приглашение!</h1>
@@ -200,18 +282,32 @@
         </div>
     </main>
 
-    <div class="final-content" id="finalContent">
-        <div class="names">Андрей и Ксения</div>
-        <div class="date">08.08.2027</div>
+    <div class="reveal-section" id="revealSection">
+
+        <section class="photo-block">
+            <div class="names">Андрей и Ксения</div>
+            <div class="date">08.08.2027</div>
+            <div class="scroll-hint">▼</div>
+        </section>
+
+        <section class="white-block">
+            <h2>Дорогие близкие!</h2>
+            <p>В этот важный для нас день мы хотим разделить с вами нашу радость и приглашаем вас стать частью самого счастливого события в нашей жизни — дня нашей свадьбы. Ваше присутствие согреет этот праздник и сделает его по-настоящему тёплым и незабываемым!</p>
+            <div class="gallery-photo" id="galleryPhoto">
+                <img src="Глянцевая дата из жидкого стекла.png" alt="Дата свадьбы" id="galleryImg">
+            </div>
+        </section>
+
     </div>
 
 <script>
-    const IMG_SRC      = 'Замок Золушки в рассветном сиянии.png';
-    const bgEl         = document.getElementById('bg');
-    const finalBg      = document.getElementById('finalBg');
-    const screen       = document.getElementById('screen');
-    const openBtn      = document.getElementById('openBtn');
-    const finalContent = document.getElementById('finalContent');
+    const IMG_SRC       = 'Замок Золушки в рассветном сиянии.png';
+    const bgEl          = document.getElementById('bg');
+    const screen        = document.getElementById('screen');
+    const openBtn       = document.getElementById('openBtn');
+    const revealSection = document.getElementById('revealSection');
+    const galleryPhoto  = document.getElementById('galleryPhoto');
+    const galleryImg    = document.getElementById('galleryImg');
 
     let started = false;
 
@@ -223,10 +319,7 @@
         setTimeout(shatterBackground, 400);
     });
 
-    function showFinalTexts() {
-        finalContent.classList.add('show');
-    }
-
+    /* ================= ОСКОЛКИ ПЕРВОГО ФОНА ================= */
     function shatterBackground() {
         const W = window.innerWidth;
         const H = window.innerHeight;
@@ -294,9 +387,7 @@
             }
 
             bgEl.style.display = 'none';
-            finalBg.classList.add('show');
-
-            showFinalTexts();
+            revealSection.classList.add('show');
 
             const start        = performance.now();
             const FLIGHT_TIME  = 4.2;
@@ -347,6 +438,9 @@
                     requestAnimationFrame(animate);
                 } else {
                     canvas.remove();
+                    setTimeout(() => {
+                        document.body.classList.add('revealed');
+                    }, 500);
                 }
             }
 
@@ -355,12 +449,130 @@
 
         img.onerror = () => {
             bgEl.style.display = 'none';
-            finalBg.classList.add('show');
+            revealSection.classList.add('show');
             canvas.remove();
-            showFinalTexts();
+            setTimeout(() => {
+                document.body.classList.add('revealed');
+            }, 500);
         };
 
         img.src = IMG_SRC;
+    }
+
+    /* ================= ПОЯВЛЕНИЕ ФОТО ИЗ КУСОЧКОВ ================= */
+    let galleryStarted = false;
+    let galleryInView  = false;
+
+    function tryStartGallery() {
+        if (galleryStarted) return;
+        if (!galleryInView) return;
+        if (!galleryImg.complete || galleryImg.naturalWidth === 0) return;
+
+        galleryStarted = true;
+        runGalleryAnimation();
+    }
+
+    galleryImg.addEventListener('load', tryStartGallery);
+
+    const galleryObserver = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+            if (entry.isIntersecting) {
+                galleryInView = true;
+                tryStartGallery();
+            }
+        }
+    }, { threshold: 0.3 });
+
+    galleryObserver.observe(galleryPhoto);
+
+    function runGalleryAnimation() {
+        const rect = galleryImg.getBoundingClientRect();
+        const W = Math.round(rect.width);
+        const H = Math.round(rect.height);
+
+        if (W === 0 || H === 0) return;
+
+        const canvas = document.createElement('canvas');
+        canvas.width  = W;
+        canvas.height = H;
+        canvas.style.position = 'absolute';
+        canvas.style.inset = '0';
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
+        canvas.style.pointerEvents = 'none';
+        galleryPhoto.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+
+        /* Буфер с полным изображением */
+        const off = document.createElement('canvas');
+        off.width  = W;
+        off.height = H;
+        const octx = off.getContext('2d');
+        octx.drawImage(galleryImg, 0, 0, W, H);
+
+        /* Нарезка на мелкие кусочки */
+        const TARGET = 18;
+        const cols = Math.max(20, Math.round(W / TARGET));
+        const rows = Math.max(20, Math.round(H / TARGET));
+
+        const colEdges = [];
+        for (let i = 0; i <= cols; i++) colEdges.push(Math.round(i * W / cols));
+        const rowEdges = [];
+        for (let i = 0; i <= rows; i++) rowEdges.push(Math.round(i * H / rows));
+
+        const pieces = [];
+        const maxDist = Math.sqrt(W * W / 4 + H * H / 4);
+
+        for (let y = 0; y < rows; y++) {
+            for (let x = 0; x < cols; x++) {
+                const sx = colEdges[x];
+                const sy = rowEdges[y];
+                const sw = colEdges[x + 1] - sx;
+                const sh = rowEdges[y + 1] - sy;
+                const pcx = sx + sw / 2;
+                const pcy = sy + sh / 2;
+                const ddx = pcx - W / 2;
+                const ddy = pcy - H / 2;
+                const dist = Math.sqrt(ddx * ddx + ddy * ddy) / maxDist;
+
+                pieces.push({
+                    sx, sy, sw, sh,
+                    delay: dist * 0.9 + Math.random() * 0.15
+                });
+            }
+        }
+
+        const FADE = 0.7;
+        const maxDelay = Math.max(...pieces.map(p => p.delay));
+        const totalTime = maxDelay + FADE + 0.1;
+
+        const start = performance.now();
+
+        function animate(now) {
+            const t = (now - start) / 1000;
+            ctx.clearRect(0, 0, W, H);
+
+            for (const p of pieces) {
+                const localT = t - p.delay;
+                if (localT < 0) continue;
+                const alpha = Math.min(1, localT / FADE);
+                if (alpha <= 0) continue;
+                ctx.globalAlpha = alpha;
+                ctx.drawImage(off, p.sx, p.sy, p.sw, p.sh, p.sx, p.sy, p.sw, p.sh);
+            }
+            ctx.globalAlpha = 1;
+
+            if (t < totalTime) {
+                requestAnimationFrame(animate);
+            } else {
+                /* Показать финальное изображение, убрать canvas */
+                galleryPhoto.classList.add('revealed');
+                canvas.remove();
+                galleryObserver.disconnect();
+            }
+        }
+
+        requestAnimationFrame(animate);
     }
 </script>
 
