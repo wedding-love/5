@@ -23,7 +23,7 @@
         -webkit-tap-highlight-color: transparent;
     }
 
-    /* ================= ОРИГИНАЛЬНЫЙ ФОН (заполняет всё) ================= */
+    /* ================= ОРИГИНАЛЬНЫЙ ФОН ================= */
     .bg {
         position: fixed;
         inset: 0;
@@ -77,14 +77,14 @@
 
     .screen.hide { opacity: 0; pointer-events: none; }
 
-    /* Заголовок — В ОДНУ СТРОКУ */
+    /* Заголовок — В ОДНУ СТРОКУ, шрифт ×2 */
     .title {
-        font-size: clamp(18px, 4.2vw, 56px);
+        font-size: clamp(36px, 8.4vw, 112px);
         font-weight: 400;
         line-height: 1.2;
         letter-spacing: 0.02em;
         color: #ffffff;
-        white-space: nowrap;                /* всегда одна строка */
+        white-space: nowrap;
         opacity: 0;
         animation: fadeUp 1.2s ease 0.3s forwards;
     }
@@ -99,7 +99,7 @@
         animation: fadeUp 1.2s ease 0.9s forwards;
     }
 
-    /* ================= КНОПКА (сплошная) ================= */
+    /* ================= КНОПКА (размер шрифта НЕ меняем) ================= */
     .btn {
         font-family: inherit;
         font-size: clamp(15px, 2vw, 20px);
@@ -109,8 +109,8 @@
         border: 2px solid #ffffff;
         border-radius: 60px;
         cursor: pointer;
-        color: #1a1a2e;                     /* тёмный текст на белой заливке */
-        background: #ffffff;                /* СПЛОШНАЯ белая заливка */
+        color: #1a1a2e;
+        background: #ffffff;
         transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
         outline: none;
         -webkit-appearance: none;
@@ -133,7 +133,7 @@
 
     .btn:active { transform: translateY(0) scale(1); }
 
-    /* ================= ФИНАЛЬНЫЙ ТЕКСТ ================= */
+    /* ================= ФИНАЛЬНЫЙ ТЕКСТ (шрифт ×2) ================= */
     .final-content {
         position: fixed;
         inset: 0;
@@ -142,7 +142,7 @@
         flex-direction: column;
         align-items: center;
         justify-content: flex-start;
-        padding-top: 12vh;
+        padding-top: 10vh;
         gap: clamp(18px, 3vh, 48px);
         text-align: center;
         padding-left: 12px;
@@ -152,7 +152,7 @@
     }
 
     .names {
-        font-size: clamp(24px, 7.5vw, 108px);   /* ← больше */
+        font-size: clamp(48px, 15vw, 216px);
         font-weight: 400;
         letter-spacing: 0.04em;
         white-space: nowrap;
@@ -163,7 +163,7 @@
     }
 
     .date {
-        font-size: clamp(22px, 6vw, 76px);      /* ← больше */
+        font-size: clamp(44px, 12vw, 152px);
         font-weight: 400;
         letter-spacing: 0.12em;
         white-space: nowrap;
