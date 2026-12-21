@@ -88,10 +88,10 @@
         position: relative;
         overflow: hidden;
         font-family: inherit;
-        font-size: clamp(16px, 2.2vw, 22px);
+        font-size: clamp(15px, 2vw, 20px);
         font-weight: 700;
-        letter-spacing: 1px;
-        padding: 18px 60px;
+        letter-spacing: 0.5px;
+        padding: 18px 52px;
         border: none;
         border-radius: 60px;
         cursor: pointer;
@@ -142,10 +142,10 @@
 
     <main class="screen" id="screen">
         <h1 class="title">
-            Вы приглашены<span>на праздник</span>
+            Вы получили<span>приглашение</span>
         </h1>
         <div class="btn-wrap">
-            <button class="btn" id="openBtn">Открыть</button>
+            <button class="btn" id="openBtn">Открыть приглашение</button>
         </div>
     </main>
 
@@ -174,7 +174,6 @@
         const img = new Image();
 
         img.onload = () => {
-            /* ---- 1. Буфер с полным изображением (cover) ---- */
             const off = document.createElement('canvas');
             off.width  = W;
             off.height = H;
@@ -187,8 +186,7 @@
             const dy = (H - dh) / 2;
             octx.drawImage(img, dx, dy, dw, dh);
 
-            /* ---- 2. Нарезка на МЕЛКИЕ кусочки (~22px) ---- */
-            const TARGET = 22;                                // размер кусочка в px
+            const TARGET = 22;
             const cols = Math.max(30, Math.round(W / TARGET));
             const rows = Math.max(24, Math.round(H / TARGET));
             const pieceW = W / cols;
@@ -209,7 +207,6 @@
                     const ddy = pcy - cy;
                     const dist = Math.sqrt(ddx * ddx + ddy * ddy) || 1;
 
-                    // Медленнее и мягче
                     const speed = 2.5 + Math.random() * 5.5;
 
                     pieces.push({
@@ -218,15 +215,13 @@
                         vx: (ddx / dist) * speed * (0.6 + Math.random() * 0.7),
                         vy: (ddy / dist) * speed * (0.6 + Math.random() * 0.7) - 1.2,
                         rot: 0,
-                        vrot: (Math.random() - 0.5) * 0.18,   // медленное вращение
+                        vrot: (Math.random() - 0.5) * 0.18,
                         alpha: 1,
-                        // Волна задержек от центра к краям — эффект «рассыпания»
                         delay: (dist / Math.max(W, H)) * 0.9 + Math.random() * 0.25
                     });
                 }
             }
 
-            /* ---- 3. Показать осколки на исходных местах ---- */
             for (const p of pieces) {
                 ctx.drawImage(off, p.sx, p.sy, p.sw, p.sh, p.x, p.y, p.sw, p.sh);
             }
@@ -234,10 +229,9 @@
             document.body.classList.add('white');
             bgEl.style.display = 'none';
 
-            /* ---- 4. Медленная анимация ---- */
             const start        = performance.now();
-            const FLIGHT_TIME  = 4.2;   // сек — сколько живёт один осколок
-            const GRAVITY      = 0.22;  // слабее — падает плавнее
+            const FLIGHT_TIME  = 4.2;
+            const GRAVITY      = 0.22;
 
             function animate(now) {
                 const t = (now - start) / 1000;
@@ -249,13 +243,11 @@
                     const localT = t - p.delay;
 
                     if (localT < 0) {
-                        // ещё не полетел — на прежнем месте
                         ctx.drawImage(off, p.sx, p.sy, p.sw, p.sh, p.x, p.y, p.sw, p.sh);
                         anyAlive = true;
                         continue;
                     }
 
-                    // Плавное затухание скорости со временем (drag)
                     p.vx  *= 0.994;
                     p.vy  *= 0.994;
                     p.vy  += GRAVITY;
@@ -264,7 +256,6 @@
                     p.y   += p.vy;
                     p.rot += p.vrot;
 
-                    // Плавное исчезновение: сначала держится, потом тает
                     const lifeRatio = localT / FLIGHT_TIME;
                     p.alpha = Math.max(0, 1 - Math.pow(lifeRatio, 1.6));
 
