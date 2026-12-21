@@ -83,48 +83,28 @@
         animation: fadeUp 1.2s ease 0.9s forwards;
     }
 
-    /* ================= КНОПКА ================= */
+    /* ================= КНОПКА (прозрачная, белая обводка) ================= */
     .btn {
-        position: relative;
-        overflow: hidden;
         font-family: inherit;
         font-size: clamp(15px, 2vw, 20px);
         font-weight: 700;
         letter-spacing: 0.5px;
         padding: 18px 52px;
-        border: none;
+        border: 2px solid #ffffff;
         border-radius: 60px;
         cursor: pointer;
         color: #ffffff;
-        background: linear-gradient(135deg, #87CEEB 0%, #56CCF2 45%, #2F80ED 100%);
-        box-shadow: 0 12px 32px rgba(86, 204, 242, 0.45);
-        transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+        background: transparent;
+        transition: background 0.3s ease, transform 0.3s ease;
     }
 
     .btn:hover {
-        transform: translateY(-4px) scale(1.05);
-        box-shadow: 0 20px 45px rgba(86, 204, 242, 0.65);
-        filter: brightness(1.06);
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateY(-2px) scale(1.03);
     }
 
-    .btn:active { transform: translateY(-1px) scale(1.02); }
-
-    .btn::after {
-        content: '';
-        position: absolute;
-        top: 0; left: -130%;
-        width: 60%; height: 100%;
-        background: linear-gradient(120deg,
-                    transparent,
-                    rgba(255, 255, 255, 0.7),
-                    transparent);
-        transform: skewX(-22deg);
-        animation: shine 3.5s ease-in-out infinite;
-    }
-
-    @keyframes shine {
-        0%        { left: -130%; }
-        55%, 100% { left: 140%; }
+    .btn:active {
+        transform: translateY(0) scale(1);
     }
 
     /* ================= CANVAS ДЛЯ ОСКОЛКОВ ================= */
@@ -142,7 +122,7 @@
 
     <main class="screen" id="screen">
         <h1 class="title">
-            Вы получили<span>приглашение</span>
+            Вы получили<span>приглашение!</span>
         </h1>
         <div class="btn-wrap">
             <button class="btn" id="openBtn">Открыть приглашение</button>
