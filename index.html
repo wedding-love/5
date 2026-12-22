@@ -81,14 +81,14 @@
     .names {
         font-family: 'PrincessDiana', Georgia, serif;
         font-size: clamp(44px, 8vw, 118px);
-        font-weight: 400;
+        font-weight: 700;
         letter-spacing: 0.04em;
         white-space: nowrap;
-        color: #3E8FBF;                                       /* голубой */
+        color: #ffffff;
         text-shadow:
-            0 0 18px rgba(62, 143, 191, 0.65),
-            0 0 38px rgba(62, 143, 191, 0.45),
-            0 4px 30px rgba(0, 0, 0, 0.55);                   /* свечение + тень */
+            0 0 16px rgba(255, 255, 255, 0.65),
+            0 0 40px rgba(255, 255, 255, 0.40),
+            0 4px 30px rgba(0, 0, 0, 0.65);
         opacity: 0;
         transform: translateY(70px);
         transition:
@@ -99,14 +99,14 @@
     .date {
         font-family: 'PrincessDiana', Georgia, serif;
         font-size: clamp(36px, 7vw, 100px);
-        font-weight: 400;
+        font-weight: 700;
         letter-spacing: 0.12em;
         white-space: nowrap;
-        color: #3E8FBF;                                       /* голубой */
+        color: #ffffff;
         text-shadow:
-            0 0 18px rgba(62, 143, 191, 0.65),
-            0 0 38px rgba(62, 143, 191, 0.45),
-            0 4px 30px rgba(0, 0, 0, 0.55);                   /* свечение + тень */
+            0 0 16px rgba(255, 255, 255, 0.65),
+            0 0 40px rgba(255, 255, 255, 0.40),
+            0 4px 30px rgba(0, 0, 0, 0.65);
         opacity: 0;
         transform: translateY(70px);
         transition:
@@ -196,7 +196,7 @@
 
     .white-block p {
         font-family: 'Evolventa', Georgia, serif;
-        font-size: clamp(16px, 2.2vw, 27px);                 /* чуть меньше */
+        font-size: clamp(16px, 2.2vw, 27px);
         font-weight: 400;
         line-height: 1.6;
         color: #3E8FBF;
@@ -304,6 +304,7 @@
         width: 100%;
         max-width: 680px;
         margin: 0 auto;
+        overflow: hidden;
     }
 
     .timeline-photo img {
@@ -391,8 +392,31 @@
         transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    .snake {
+        opacity: 0;
+        transition:
+            opacity 0.7s ease-out,
+            transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        transition-delay: var(--d, 0s);
+    }
+
+    .snake:nth-child(odd) {
+        transform: translateY(38px) scale(0.9);
+    }
+
+    .snake:nth-child(even) {
+        transform: translateY(-38px) scale(0.9);
+    }
+
+    .snake.visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
     .swatch:hover {
         transform: translateY(-4px) scale(1.05);
+        transition: transform 0.3s ease;
+        transition-delay: 0s;
     }
 
     /* ================= ПОЖЕЛАНИЯ ================= */
@@ -478,7 +502,6 @@
         text-align: left;
     }
 
-    /* Заголовки вопросов анкеты — уменьшены */
     .survey-legend {
         font-family: 'Evolventa', Georgia, serif;
         font-size: clamp(17px, 2.1vw, 24px);
@@ -547,7 +570,6 @@
         color: #2E7AA8;
     }
 
-    /* поле ввода имени */
     .survey-input {
         width: 100%;
         font-family: 'Evolventa', Georgia, serif;
@@ -793,7 +815,6 @@
         opacity: 0.92;
     }
 
-    /* ---- Пункт «Подарки» с летающим фото ---- */
     .modal-item-gift {
         position: relative;
         overflow: hidden;
@@ -819,7 +840,6 @@
         will-change: transform, opacity;
     }
 
-    /* ---- АНИМАЦИЯ ПОЯВЛЕНИЯ СНИЗУ ВВЕРХ ---- */
     .reveal-up {
         opacity: 0;
         transform: translateY(60px);
@@ -872,25 +892,25 @@
             <section class="timeline-block">
                 <h2 class="reveal-up">Тайминг и события</h2>
 
-                <div class="timeline-photo reveal-up delay-1">
+                <div class="timeline-photo">
                     <img src="3.png" alt="Тайминг и события">
                     <div class="timeline-overlay">
-                        <div class="timeline-item">
+                        <div class="timeline-item reveal-up">
                             <span class="timeline-time">16:00</span>
                             <span class="timeline-event">Церемония</span>
                             <span class="timeline-desc">Сбор гостей и начало торжества</span>
                         </div>
-                        <div class="timeline-item">
+                        <div class="timeline-item reveal-up delay-1">
                             <span class="timeline-time">17:00</span>
                             <span class="timeline-event">Праздничный ужин</span>
                             <span class="timeline-desc">Поздравления, тосты и банкет</span>
                         </div>
-                        <div class="timeline-item">
+                        <div class="timeline-item reveal-up delay-2">
                             <span class="timeline-time">20:00</span>
                             <span class="timeline-event">Торт и первый танец</span>
                             <span class="timeline-desc">Торжественный момент вечера</span>
                         </div>
-                        <div class="timeline-item">
+                        <div class="timeline-item reveal-up delay-3">
                             <span class="timeline-time">22:00</span>
                             <span class="timeline-event">Фейерверк</span>
                             <span class="timeline-desc">Яркое завершение праздника</span>
@@ -905,12 +925,12 @@
                     Мы будем рады, если вы поддержите цветовую гамму нашего праздника
                     в своих нарядах — это сделает фотографии особенно тёплыми и гармоничными.
                 </p>
-                <div class="palette reveal-up delay-2">
-                    <div class="swatch" style="background:#3E8FBF;"></div>
-                    <div class="swatch" style="background:#A7C4D9;"></div>
-                    <div class="swatch" style="background:#D9B3B3;"></div>
-                    <div class="swatch" style="background:#C9B79C;"></div>
-                    <div class="swatch" style="background:#8C7B6B;"></div>
+                <div class="palette">
+                    <div class="swatch snake" style="background:#3E8FBF; --d:0s;"></div>
+                    <div class="swatch snake" style="background:#A7C4D9; --d:0.15s;"></div>
+                    <div class="swatch snake" style="background:#D9B3B3; --d:0.3s;"></div>
+                    <div class="swatch snake" style="background:#C9B79C; --d:0.45s;"></div>
+                    <div class="swatch snake" style="background:#8C7B6B; --d:0.6s;"></div>
                 </div>
             </section>
 
@@ -921,7 +941,7 @@
                     небольших пожеланий для гостей.
                 </p>
                 <div class="wishes-photo reveal-up delay-2">
-                    <img src="4.png" alt="Пожелания" id="wishesPhotoImg">
+                    <img src="6.png" alt="Пожелания" id="wishesPhotoImg">
                 </div>
                 <button class="btn-wishes reveal-up delay-3" id="wishesBtn">Подробнее</button>
             </section>
@@ -978,7 +998,6 @@
                         </div>
                     </div>
 
-                    <!-- Напитки: чекбоксы — можно выбрать несколько -->
                     <div class="survey-card">
                         <div class="survey-legend">Предпочтения по напиткам (можно несколько)</div>
                         <div class="survey-options">
@@ -1112,7 +1131,6 @@
     const surveyForm     = document.getElementById('surveyForm');
     const surveyThanks   = document.getElementById('surveyThanks');
 
-    /* Адрес для карты */
     const ADDRESS = 'ул. Парковая, 12, г. Москва';
 
     mapBtn.addEventListener('click', (e) => {
@@ -1207,7 +1225,7 @@
         }
     });
 
-    /* ================= ЛЁГКОЕ JS-ПОКАЧИВАНИЕ ФОТО 4.png ================= */
+    /* ================= ЛЁГКОЕ JS-ПОКАЧИВАНИЕ ФОТО 6.png ================= */
     if (wishesPhotoImg) {
         const t0 = performance.now();
         function floatStep(now) {
@@ -1376,7 +1394,7 @@
         requestAnimationFrame(animate);
     }
 
-    /* ================= ПОЯВЛЕНИЕ ТЕКСТА СНИЗУ ВВЕРХ ================= */
+    /* ================= ПОЯВЛЕНИЕ ТЕКСТА / СВОТЧЕЙ ================= */
     if ('IntersectionObserver' in window) {
         const textObserver = new IntersectionObserver((entries) => {
             for (const entry of entries) {
@@ -1387,11 +1405,11 @@
             }
         }, { threshold: 0.15 });
 
-        document.querySelectorAll('.reveal-up').forEach(el => {
+        document.querySelectorAll('.reveal-up, .snake').forEach(el => {
             textObserver.observe(el);
         });
     } else {
-        document.querySelectorAll('.reveal-up').forEach(el => {
+        document.querySelectorAll('.reveal-up, .snake').forEach(el => {
             el.classList.add('visible');
         });
     }
