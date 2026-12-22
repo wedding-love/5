@@ -43,7 +43,7 @@
         position: fixed;
         inset: 0;
         background-color: #1a1a2e;
-        background-image: url("Акварельный замок в сказочных облаках.png");
+        background-image: url("1.png");
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
@@ -198,6 +198,7 @@
         width: 100%;
         background: #ffffff;
         overflow: hidden;
+        isolation: isolate;             /* изолируем стек контекстов */
     }
 
     .snow-canvas {
@@ -213,7 +214,7 @@
     .white-block,
     .location-block {
         position: relative;
-        z-index: 1;
+        z-index: 2;                     /* точно выше снежинок */
         width: 100%;
         color: #3E8FBF;
         display: flex;
@@ -246,12 +247,13 @@
         margin: 0;
     }
 
-    /* ---- ФОТО В БЕЛОМ БЛОКЕ ---- */
+    /* ---- ФОТО В БЕЛОМ БЛОКЕ (прямоугольное) ---- */
     .gallery-photo {
         position: relative;
         width: 100%;
         max-width: 600px;
         margin: 0 auto;
+        background: #ffffff;            /* белая подложка — снег не просвечивает */
     }
 
     .gallery-photo img {
@@ -259,31 +261,42 @@
         width: 100%;
         height: auto;
         opacity: 0;
+        background: #ffffff;
     }
 
     .gallery-photo.revealed img {
         opacity: 1;
     }
 
-    /* ---- ФОТО В БЛОКЕ ЛОКАЦИИ ---- */
+    /* ---- ФОТО В БЛОКЕ ЛОКАЦИИ (овальное) ---- */
     .location-photo {
         width: 100%;
-        max-width: 600px;
+        max-width: 520px;
+        aspect-ratio: 4 / 3;
+        border-radius: 50%;              /* овал */
+        overflow: hidden;
+        background: #ffffff;
         margin: 0 auto;
+        box-shadow: 0 10px 40px rgba(62, 143, 191, 0.18);
     }
 
     .location-photo img {
         display: block;
         width: 100%;
-        height: auto;
+        height: 100%;
+        object-fit: cover;
+        background: #ffffff;
     }
 
-    /* ---- АДРЕС ---- */
+    /* ---- АДРЕС В ОДНУ СТРОКУ ---- */
     .address {
         display: flex;
-        flex-direction: column;
+        flex-direction: row;
         align-items: center;
-        gap: 10px;
+        justify-content: center;
+        flex-wrap: nowrap;
+        gap: 12px;
+        white-space: nowrap;
         font-family: 'SecessionLight', Georgia, serif;
         font-size: clamp(20px, 2.6vw, 34px);
         line-height: 1.5;
@@ -304,7 +317,7 @@
         border-radius: 60px;
         cursor: pointer;
         color: #3E8FBF;
-        background: transparent;
+        background: #ffffff;             /* белая подложка — снег не просвечивает */
         text-decoration: none;
         transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
         outline: none;
@@ -325,7 +338,7 @@
     .reveal-up {
         opacity: 0;
         transform: translateY(60px);
-        transition: opacity 1s ease-out, transform 1s ease-out;
+        transition: opacity 0.35s ease-out, transform 1s ease-out;
     }
 
     .reveal-up.visible {
@@ -333,9 +346,9 @@
         transform: translateY(0);
     }
 
-    .reveal-up.delay-1 { transition-delay: 0.25s; }
-    .reveal-up.delay-2 { transition-delay: 0.5s; }
-    .reveal-up.delay-3 { transition-delay: 0.75s; }
+    .reveal-up.delay-1 { transition-delay: 0.2s; }
+    .reveal-up.delay-2 { transition-delay: 0.4s; }
+    .reveal-up.delay-3 { transition-delay: 0.6s; }
 
     /* ================= CANVAS ОСКОЛКОВ ================= */
     .shatter-canvas {
@@ -376,14 +389,14 @@
 
             <section class="location-block">
                 <h2 class="reveal-up">Локация</h2>
-                <div class="location-photo reveal-up delay-1">
-                    <img src="Сказочный замок в голубых тонах.png" alt="Место проведения">
-                </div>
-                <div class="address reveal-up delay-2">
-                    <span>ул. Парковая, 12</span>
+                <div class="address reveal-up delay-1">
+                    <span>ул. Парковая, 12,</span>
                     <span>г. Москва</span>
                 </div>
-                <a class="btn-map reveal-up delay-3" id="mapBtn" href="#" target="_blank" rel="noopener">Показать на карте</a>
+                <a class="btn-map reveal-up delay-2" id="mapBtn" href="#" target="_blank" rel="noopener">Показать на карте</a>
+                <div class="location-photo reveal-up delay-3">
+                    <img src="2.png" alt="Место проведения">
+                </div>
             </section>
 
         </div>
@@ -391,7 +404,7 @@
     </div>
 
 <script>
-    const IMG_SRC       = 'Акварельный замок в сказочных облаках.png';
+    const IMG_SRC       = '1.png';
     const bgEl          = document.getElementById('bg');
     const screen        = document.getElementById('screen');
     const openBtn       = document.getElementById('openBtn');
@@ -702,7 +715,7 @@
         });
     }
 
-    /* ================= СНЕЖИНКИ НА ВСЕХ БЕЛЫХ БЛОКАХ ================= */
+    /* ================= СНЕЖИНКИ (ТОЛЬКО ФОН, НЕ ПОВЕРХ КОНТЕНТА) ================= */
     function initSnow() {
         const wrapper = document.getElementById('snowWrapper');
         if (!wrapper) return;
