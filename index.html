@@ -5,13 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Приглашение</title>
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap');
-
-    @font-face {
-        font-family: 'SecessionLight';
-        src: url('ofont.ru_SecessionLight.ttf') format('truetype');
-        font-display: swap;
-    }
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap');
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -31,7 +25,7 @@
     body {
         min-height: 100%;
         width: 100%;
-        font-family: 'SecessionLight', Georgia, serif;
+        font-family: 'Jost', 'Helvetica Neue', Arial, sans-serif;
         background: #1a1a2e;
         color: #fff;
         overflow-x: hidden;
@@ -75,8 +69,9 @@
     }
 
     .names {
+        font-family: 'Cormorant Garamond', Georgia, serif;
         font-size: clamp(34px, 6vw, 86px);
-        font-weight: 400;
+        font-weight: 500;
         letter-spacing: 0.04em;
         white-space: nowrap;
         text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
@@ -88,8 +83,9 @@
     }
 
     .date {
+        font-family: 'Cormorant Garamond', Georgia, serif;
         font-size: clamp(28px, 5.5vw, 76px);
-        font-weight: 400;
+        font-weight: 500;
         letter-spacing: 0.12em;
         white-space: nowrap;
         text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
@@ -149,7 +145,8 @@
     .timeline-block,
     .dresscode-block,
     .wishes-block,
-    .survey-block {
+    .survey-block,
+    .contacts-block {
         position: relative;
         z-index: 2;
         width: 100%;
@@ -168,7 +165,8 @@
     .timeline-block h2,
     .dresscode-block h2,
     .wishes-block h2,
-    .survey-block h2 {
+    .survey-block h2,
+    .contacts-block h2 {
         font-family: 'Cormorant Garamond', Georgia, serif;
         font-size: clamp(36px, 6vw, 86px);
         font-weight: 500;
@@ -179,10 +177,10 @@
     }
 
     .white-block p {
-        font-family: 'SecessionLight', Georgia, serif;
-        font-size: clamp(20px, 2.6vw, 34px);
-        font-weight: 400;
-        line-height: 1.55;
+        font-family: 'Jost', sans-serif;
+        font-size: clamp(18px, 2.4vw, 30px);
+        font-weight: 300;
+        line-height: 1.6;
         color: #3E8FBF;
         max-width: 900px;
         margin: 0;
@@ -232,18 +230,20 @@
         flex-direction: column;
         align-items: center;
         gap: 10px;
-        font-family: 'SecessionLight', Georgia, serif;
+        font-family: 'Jost', sans-serif;
         color: #3E8FBF;
     }
 
     .address-line {
         font-size: clamp(22px, 3.2vw, 42px);
+        font-weight: 400;
         line-height: 1.35;
         white-space: nowrap;
     }
 
     .address-extra {
         font-size: clamp(18px, 2.4vw, 32px);
+        font-weight: 300;
         line-height: 1.4;
         opacity: 0.85;
     }
@@ -253,7 +253,7 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-family: 'SecessionLight', Georgia, serif;
+        font-family: 'Jost', sans-serif;
         font-size: clamp(15px, 2vw, 20px);
         font-weight: 400;
         letter-spacing: 0.5px;
@@ -325,8 +325,9 @@
     }
 
     .timeline-event {
-        font-family: 'SecessionLight', Georgia, serif;
+        font-family: 'Jost', sans-serif;
         font-size: clamp(18px, 2.8vw, 34px);
+        font-weight: 400;
         line-height: 1.2;
         letter-spacing: 0.02em;
         color: #3E8FBF;
@@ -334,8 +335,9 @@
     }
 
     .timeline-desc {
-        font-family: 'SecessionLight', Georgia, serif;
+        font-family: 'Jost', sans-serif;
         font-size: clamp(15px, 2.1vw, 26px);
+        font-weight: 300;
         line-height: 1.25;
         letter-spacing: 0.01em;
         color: #3E8FBF;
@@ -345,9 +347,10 @@
 
     /* ================= ДРЕСС-КОД ================= */
     .dresscode-text {
-        font-family: 'SecessionLight', Georgia, serif;
-        font-size: clamp(18px, 2.4vw, 32px);
-        line-height: 1.5;
+        font-family: 'Jost', sans-serif;
+        font-size: clamp(18px, 2.4vw, 30px);
+        font-weight: 300;
+        line-height: 1.6;
         color: #3E8FBF;
         max-width: 780px;
         margin: 0;
@@ -376,9 +379,10 @@
 
     /* ================= ПОЖЕЛАНИЯ ================= */
     .wishes-text {
-        font-family: 'SecessionLight', Georgia, serif;
-        font-size: clamp(18px, 2.4vw, 32px);
-        line-height: 1.5;
+        font-family: 'Jost', sans-serif;
+        font-size: clamp(18px, 2.4vw, 30px);
+        font-weight: 300;
+        line-height: 1.6;
         color: #3E8FBF;
         max-width: 780px;
         margin: 0;
@@ -401,7 +405,7 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-family: 'SecessionLight', Georgia, serif;
+        font-family: 'Jost', sans-serif;
         font-size: clamp(15px, 2vw, 20px);
         font-weight: 400;
         letter-spacing: 0.5px;
@@ -430,11 +434,12 @@
 
     .btn-wishes:active { transform: translateY(0) scale(1); }
 
-    /* ================= АНКЕТА ГОСТЯ ================= */
+    /* ================= АНКЕТА ГОСТЯ (новый дизайн) ================= */
     .survey-text {
-        font-family: 'SecessionLight', Georgia, serif;
-        font-size: clamp(18px, 2.4vw, 32px);
-        line-height: 1.5;
+        font-family: 'Jost', sans-serif;
+        font-size: clamp(18px, 2.4vw, 30px);
+        font-weight: 300;
+        line-height: 1.6;
         color: #3E8FBF;
         max-width: 780px;
         margin: 0;
@@ -445,35 +450,64 @@
         max-width: 560px;
         display: flex;
         flex-direction: column;
-        gap: clamp(18px, 2.6vh, 28px);
-        text-align: left;
-        margin-top: 4px;
+        gap: clamp(14px, 2vh, 20px);
+        margin-top: 6px;
     }
 
-    .survey-question {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
+    .survey-card {
+        position: relative;
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(62, 143, 191, 0.15);
+        border-radius: 22px;
+        padding: clamp(16px, 2.4vw, 24px) clamp(14px, 2.4vw, 22px);
+        box-shadow: 0 4px 20px rgba(139, 108, 66, 0.08);
+        text-align: left;
+    }
+
+    .survey-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 44px;
+        height: 3px;
+        background: #3E8FBF;
+        border-radius: 0 0 3px 3px;
+        opacity: 0.45;
     }
 
     .survey-legend {
         font-family: 'Cormorant Garamond', Georgia, serif;
-        font-size: clamp(20px, 2.6vw, 30px);
+        font-size: clamp(20px, 2.4vw, 28px);
         font-weight: 600;
         color: #3E8FBF;
-        text-align: center;
         letter-spacing: 0.02em;
+        margin-bottom: 12px;
+        text-align: center;
     }
 
-    /* варианты в ОДИН столбик */
     .survey-options {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 4px;
     }
 
     .survey-option {
         position: relative;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        cursor: pointer;
+        transition: background 0.25s ease;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+    }
+
+    .survey-option:hover {
+        background: rgba(62, 143, 191, 0.08);
     }
 
     .survey-option input {
@@ -484,50 +518,33 @@
         height: 0;
     }
 
-    .survey-option label {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding: 14px 22px;
-        border: 2px solid rgba(62, 143, 191, 0.45);
-        border-radius: 40px;
-        cursor: pointer;
-        color: #3E8FBF;
-        background: rgba(255, 255, 255, 0.6);
-        font-family: 'SecessionLight', Georgia, serif;
-        font-size: clamp(15px, 1.9vw, 22px);
-        line-height: 1.25;
-        transition: background 0.25s ease, color 0.25s ease,
-                    border-color 0.25s ease, transform 0.25s ease;
-        -webkit-tap-highlight-color: transparent;
-        user-select: none;
-    }
-
-    .survey-option label::before {
-        content: '';
-        width: 18px;
-        height: 18px;
-        border-radius: 50%;
-        border: 2px solid currentColor;
+    /* Шестиугольная радиокнопка — в тему палитры */
+    .survey-option-mark {
+        width: 22px;
+        height: 22px;
         flex-shrink: 0;
-        transition: background 0.25s ease, box-shadow 0.25s ease;
+        clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        background: rgba(62, 143, 191, 0.22);
+        transition: background 0.25s ease, transform 0.25s ease;
     }
 
-    .survey-option label:hover {
-        background: rgba(62, 143, 191, 0.12);
-        transform: translateY(-1px);
-    }
-
-    .survey-option input:checked + label {
+    .survey-option input:checked ~ .survey-option-mark {
         background: #3E8FBF;
-        border-color: #3E8FBF;
-        color: #ffffff;
+        transform: scale(1.12);
     }
 
-    .survey-option input:checked + label::before {
-        background: #ffffff;
-        border-color: #ffffff;
-        box-shadow: inset 0 0 0 4px #3E8FBF;
+    .survey-option-text {
+        font-family: 'Jost', sans-serif;
+        font-size: clamp(15px, 1.8vw, 20px);
+        font-weight: 400;
+        line-height: 1.3;
+        color: #3E8FBF;
+        transition: color 0.25s ease, font-weight 0.25s ease;
+    }
+
+    .survey-option input:checked ~ .survey-option-text {
+        color: #2E7AA8;
+        font-weight: 500;
     }
 
     .btn-submit {
@@ -535,7 +552,7 @@
         align-items: center;
         justify-content: center;
         align-self: center;
-        font-family: 'SecessionLight', Georgia, serif;
+        font-family: 'Jost', sans-serif;
         font-size: clamp(15px, 2vw, 20px);
         font-weight: 400;
         letter-spacing: 0.5px;
@@ -552,7 +569,7 @@
         -webkit-tap-highlight-color: transparent;
         user-select: none;
         box-shadow: 0 8px 26px rgba(62, 143, 191, 0.4);
-        margin-top: 6px;
+        margin-top: 8px;
     }
 
     .btn-submit:hover {
@@ -566,8 +583,9 @@
 
     .survey-thanks {
         text-align: center;
-        font-family: 'SecessionLight', Georgia, serif;
+        font-family: 'Jost', sans-serif;
         font-size: clamp(18px, 2.2vw, 26px);
+        font-weight: 400;
         color: #3E8FBF;
         opacity: 0;
         max-height: 0;
@@ -579,6 +597,55 @@
         opacity: 1;
         max-height: 80px;
         margin-top: 6px;
+    }
+
+    /* ================= КОНТАКТЫ ================= */
+    .contacts-text {
+        font-family: 'Jost', sans-serif;
+        font-size: clamp(18px, 2.4vw, 30px);
+        font-weight: 300;
+        line-height: 1.6;
+        color: #3E8FBF;
+        max-width: 780px;
+        margin: 0;
+    }
+
+    .contacts-list {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(18px, 2.6vh, 26px);
+        align-items: center;
+        margin-top: 4px;
+    }
+
+    .contact-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .contact-name {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(20px, 2.4vw, 28px);
+        font-weight: 500;
+        color: #3E8FBF;
+        opacity: 0.75;
+        letter-spacing: 0.04em;
+    }
+
+    .contact-value {
+        font-family: 'Jost', sans-serif;
+        font-size: clamp(20px, 2.6vw, 30px);
+        font-weight: 400;
+        color: #3E8FBF;
+        text-decoration: none;
+        letter-spacing: 0.02em;
+        transition: opacity 0.25s ease;
+    }
+
+    .contact-value:hover {
+        opacity: 0.7;
     }
 
     /* ================= МОДАЛЬНОЕ ОКНО ================= */
@@ -678,9 +745,10 @@
     }
 
     .modal-item-text {
-        font-family: 'SecessionLight', Georgia, serif;
+        font-family: 'Jost', sans-serif;
         font-size: clamp(16px, 2vw, 22px);
-        line-height: 1.45;
+        font-weight: 300;
+        line-height: 1.5;
         color: #3E8FBF;
         opacity: 0.92;
     }
@@ -689,27 +757,26 @@
     .modal-item-gift {
         position: relative;
         overflow: hidden;
-        padding: 4px 0;
-        min-height: 110px;
+        padding: 4px 0 80px 0;   /* нижняя полоса для полёта */
+        min-height: 160px;
     }
 
     .modal-item-gift .modal-item-title,
     .modal-item-gift .modal-item-text {
         position: relative;
-        z-index: 1;
+        z-index: 2;
     }
 
     .gift-fly {
         position: absolute;
-        top: 50%;
-        left: -60px;
-        width: 42px;
+        top: 0;
+        left: 0;
+        width: 48px;
         height: auto;
         opacity: 0;
-        transform: translateY(-50%);
         pointer-events: none;
-        z-index: 0;
-        will-change: left, top, transform, opacity;
+        z-index: 1;
+        will-change: transform, opacity;
     }
 
     /* ---- АНИМАЦИЯ ПОЯВЛЕНИЯ СНИЗУ ВВЕРХ ---- */
@@ -828,85 +895,117 @@
                 </p>
 
                 <form class="survey-form reveal-up delay-2" id="surveyForm" novalidate>
-                    <div class="survey-question">
+
+                    <div class="survey-card">
                         <div class="survey-legend">Придёте ли вы?</div>
                         <div class="survey-options">
-                            <div class="survey-option">
-                                <input type="radio" name="attend" id="attend-1" value="yes" required>
-                                <label for="attend-1">Да, с радостью приду</label>
-                            </div>
-                            <div class="survey-option">
-                                <input type="radio" name="attend" id="attend-2" value="no">
-                                <label for="attend-2">К сожалению, не смогу</label>
-                            </div>
+                            <label class="survey-option">
+                                <input type="radio" name="attend" value="yes" required>
+                                <span class="survey-option-mark"></span>
+                                <span class="survey-option-text">Да, с радостью приду</span>
+                            </label>
+                            <label class="survey-option">
+                                <input type="radio" name="attend" value="no">
+                                <span class="survey-option-mark"></span>
+                                <span class="survey-option-text">К сожалению, не смогу</span>
+                            </label>
                         </div>
                     </div>
 
-                    <div class="survey-question">
+                    <div class="survey-card">
                         <div class="survey-legend">С кем вы придёте?</div>
                         <div class="survey-options">
-                            <div class="survey-option">
-                                <input type="radio" name="with" id="with-1" value="alone">
-                                <label for="with-1">Один / одна</label>
-                            </div>
-                            <div class="survey-option">
-                                <input type="radio" name="with" id="with-2" value="couple">
-                                <label for="with-2">С парой</label>
-                            </div>
-                            <div class="survey-option">
-                                <input type="radio" name="with" id="with-3" value="family">
-                                <label for="with-3">С семьёй</label>
-                            </div>
+                            <label class="survey-option">
+                                <input type="radio" name="with" value="alone">
+                                <span class="survey-option-mark"></span>
+                                <span class="survey-option-text">Один / одна</span>
+                            </label>
+                            <label class="survey-option">
+                                <input type="radio" name="with" value="couple">
+                                <span class="survey-option-mark"></span>
+                                <span class="survey-option-text">С парой</span>
+                            </label>
+                            <label class="survey-option">
+                                <input type="radio" name="with" value="family">
+                                <span class="survey-option-mark"></span>
+                                <span class="survey-option-text">С семьёй</span>
+                            </label>
                         </div>
                     </div>
 
-                    <div class="survey-question">
+                    <div class="survey-card">
                         <div class="survey-legend">Предпочтения по напиткам</div>
                         <div class="survey-options">
-                            <div class="survey-option">
-                                <input type="radio" name="drink" id="drink-1" value="champagne">
-                                <label for="drink-1">Шампанское</label>
-                            </div>
-                            <div class="survey-option">
-                                <input type="radio" name="drink" id="drink-2" value="red">
-                                <label for="drink-2">Красное вино</label>
-                            </div>
-                            <div class="survey-option">
-                                <input type="radio" name="drink" id="drink-3" value="white">
-                                <label for="drink-3">Белое вино</label>
-                            </div>
-                            <div class="survey-option">
-                                <input type="radio" name="drink" id="drink-4" value="strong">
-                                <label for="drink-4">Крепкий алкоголь</label>
-                            </div>
-                            <div class="survey-option">
-                                <input type="radio" name="drink" id="drink-5" value="soft">
-                                <label for="drink-5">Безалкогольные напитки</label>
-                            </div>
+                            <label class="survey-option">
+                                <input type="radio" name="drink" value="champagne">
+                                <span class="survey-option-mark"></span>
+                                <span class="survey-option-text">Шампанское</span>
+                            </label>
+                            <label class="survey-option">
+                                <input type="radio" name="drink" value="red">
+                                <span class="survey-option-mark"></span>
+                                <span class="survey-option-text">Красное вино</span>
+                            </label>
+                            <label class="survey-option">
+                                <input type="radio" name="drink" value="white">
+                                <span class="survey-option-mark"></span>
+                                <span class="survey-option-text">Белое вино</span>
+                            </label>
+                            <label class="survey-option">
+                                <input type="radio" name="drink" value="strong">
+                                <span class="survey-option-mark"></span>
+                                <span class="survey-option-text">Крепкий алкоголь</span>
+                            </label>
+                            <label class="survey-option">
+                                <input type="radio" name="drink" value="soft">
+                                <span class="survey-option-mark"></span>
+                                <span class="survey-option-text">Безалкогольные напитки</span>
+                            </label>
                         </div>
                     </div>
 
-                    <div class="survey-question">
+                    <div class="survey-card">
                         <div class="survey-legend">Пожелания по питанию</div>
                         <div class="survey-options">
-                            <div class="survey-option">
-                                <input type="radio" name="food" id="food-1" value="none">
-                                <label for="food-1">Без особенностей</label>
-                            </div>
-                            <div class="survey-option">
-                                <input type="radio" name="food" id="food-2" value="veg">
-                                <label for="food-2">Вегетарианское меню</label>
-                            </div>
-                            <div class="survey-option">
-                                <input type="radio" name="food" id="food-3" value="allergy">
-                                <label for="food-3">Аллергия / особенности</label>
-                            </div>
+                            <label class="survey-option">
+                                <input type="radio" name="food" value="none">
+                                <span class="survey-option-mark"></span>
+                                <span class="survey-option-text">Без особенностей</span>
+                            </label>
+                            <label class="survey-option">
+                                <input type="radio" name="food" value="veg">
+                                <span class="survey-option-mark"></span>
+                                <span class="survey-option-text">Вегетарианское меню</span>
+                            </label>
+                            <label class="survey-option">
+                                <input type="radio" name="food" value="allergy">
+                                <span class="survey-option-mark"></span>
+                                <span class="survey-option-text">Аллергия / особенности</span>
+                            </label>
                         </div>
                     </div>
 
                     <button class="btn-submit" type="submit">Отправить</button>
                     <p class="survey-thanks" id="surveyThanks">Спасибо! Ваш ответ принят 🤍</p>
                 </form>
+            </section>
+
+            <!-- ================= КОНТАКТЫ ================= -->
+            <section class="contacts-block">
+                <h2 class="reveal-up">Контакты</h2>
+                <p class="contacts-text reveal-up delay-1">
+                    Если у вас возникнут вопросы — мы всегда на связи.
+                </p>
+                <div class="contacts-list reveal-up delay-2">
+                    <div class="contact-item">
+                        <span class="contact-name">Андрей</span>
+                        <a class="contact-value" href="tel:+79000000001">+7 (900) 000-00-01</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-name">Ксения</span>
+                        <a class="contact-value" href="tel:+79000000002">+7 (900) 000-00-02</a>
+                    </div>
+                </div>
             </section>
 
         </div>
@@ -983,38 +1082,46 @@
         if (!giftFly) return;
         stopGiftFly();
 
-        const parent = giftFly.parentElement;
-        const DURATION = 14000; // мс на один пролёт, медленно
-        const startTime = performance.now();
+        const item = giftFly.parentElement;
+        const DURATION = 14000; // мс на один пролёт
+        let startTime = null;
 
         function step(now) {
-            const p = ((now - startTime) % DURATION) / DURATION; // 0..1
+            if (startTime === null) startTime = now;
+            const elapsed = now - startTime;
+            const p = (elapsed % DURATION) / DURATION; // 0..1
 
-            const parentW = parent.clientWidth;
-            const parentH = parent.clientHeight;
-            const imgW = giftFly.offsetWidth || 42;
+            const itemW = item.clientWidth;
+            const itemH = item.clientHeight;
 
-            /* X: СЛЕВА НАПРАВО */
-            const x = -imgW + p * (parentW + imgW);
+            if (itemW < 2 || itemH < 2) {
+                giftRaf = requestAnimationFrame(step);
+                return;
+            }
 
-            /* Y: волнистая «птичья» траектория (3 полных волны) */
-            const baseY = parentH * 0.38;
-            const ampY  = parentH * 0.18;
-            const wave  = Math.sin(p * Math.PI * 6);
-            const y     = baseY + wave * ampY;
+            const birdW = giftFly.offsetWidth  || 48;
+            const birdH = giftFly.offsetHeight || 48;
+
+            /* Полоса полёта — нижние 80px пункта «Подарки» */
+            const laneCenter = itemH - 40;
+
+            /* X: слева направо */
+            const x = -birdW + p * (itemW + birdW);
+
+            /* Y: волнистая «птичья» траектория (3 полные волны) */
+            const wave = Math.sin(p * Math.PI * 6);
+            const y = laneCenter - birdH / 2 + wave * 14;
 
             /* Наклон синхронно с волной */
-            const rot = wave * 14;
+            const rot = wave * 12;
 
             /* Плавное появление/исчезновение на краях */
-            let alpha = 1;
-            if (p < 0.08)      alpha = p / 0.08;
-            else if (p > 0.92) alpha = (1 - p) / 0.08;
+            let opacity = 1;
+            if (p < 0.08)      opacity = p / 0.08;
+            else if (p > 0.92) opacity = (1 - p) / 0.08;
 
-            giftFly.style.left = x + 'px';
-            giftFly.style.top = y + 'px';
-            giftFly.style.opacity = alpha;
-            giftFly.style.transform = 'translateY(-50%) rotate(' + rot + 'deg)';
+            giftFly.style.transform = 'translate(' + x + 'px, ' + y + 'px) rotate(' + rot + 'deg)';
+            giftFly.style.opacity = opacity;
 
             giftRaf = requestAnimationFrame(step);
         }
@@ -1028,10 +1135,8 @@
             giftRaf = null;
         }
         if (giftFly) {
-            giftFly.style.left = '-60px';
-            giftFly.style.top = '50%';
             giftFly.style.opacity = '0';
-            giftFly.style.transform = 'translateY(-50%) rotate(0deg)';
+            giftFly.style.transform = 'translate(-60px, 0)';
         }
     }
 
@@ -1039,7 +1144,7 @@
     function openModal() {
         modalOverlay.classList.add('open');
         document.body.style.overflow = 'hidden';
-        requestAnimationFrame(() => startGiftFly());
+        requestAnimationFrame(() => requestAnimationFrame(startGiftFly));
     }
 
     function closeModal() {
@@ -1078,20 +1183,18 @@
         surveyForm.addEventListener('submit', (e) => {
             e.preventDefault();
 
-            /* Проверяем, что выбран обязательный ответ «Придёте ли вы?» */
             const attendChecked = surveyForm.querySelector('input[name="attend"]:checked');
             if (!attendChecked) {
-                const firstAttend = surveyForm.querySelector('#attend-1');
-                if (firstAttend) {
-                    firstAttend.focus();
-                    firstAttend.parentElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                const firstInput = surveyForm.querySelector('input[name="attend"]');
+                if (firstInput) {
+                    const card = firstInput.closest('.survey-card');
+                    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
                 return;
             }
 
             surveyThanks.classList.add('visible');
 
-            /* Сброс формы через небольшую задержку */
             setTimeout(() => {
                 surveyForm.querySelectorAll('input[type="radio"]').forEach(i => {
                     i.checked = false;
