@@ -164,7 +164,6 @@
         color: #ffffff;
     }
 
-    /* Имена и дата — плавно снизу вверх */
     .names {
         font-size: clamp(34px, 6vw, 86px);
         font-weight: 400;
@@ -197,7 +196,7 @@
         transform: translateY(0);
     }
 
-    /* ================= КНИЖНЫЙ ФОН С ПОТЁРТОСТЯМИ (СВЕТЛЕЕ) ================= */
+    /* ================= КНИЖНЫЙ ФОН С ПОТЁРТОСТЯМИ ================= */
     .snow-wrapper {
         position: relative;
         width: 100%;
@@ -214,7 +213,6 @@
         box-shadow: inset 0 0 120px rgba(139, 108, 66, 0.14);
     }
 
-    /* Шумовая текстура (потертости) */
     .snow-wrapper::before {
         content: '';
         position: absolute;
@@ -239,7 +237,8 @@
     .white-block,
     .location-block,
     .timeline-block,
-    .dresscode-block {
+    .dresscode-block,
+    .wishes-block {
         position: relative;
         z-index: 2;
         width: 100%;
@@ -256,7 +255,8 @@
     .white-block h2,
     .location-block h2,
     .timeline-block h2,
-    .dresscode-block h2 {
+    .dresscode-block h2,
+    .wishes-block h2 {
         font-family: 'Cormorant Garamond', Georgia, serif;
         font-size: clamp(36px, 6vw, 86px);
         font-weight: 500;
@@ -276,7 +276,7 @@
         margin: 0;
     }
 
-    /* ---- ФОТО В БЕЛОМ БЛОКЕ (прямоугольное, БЕЗ подложки) ---- */
+    /* ---- ФОТО В БЕЛОМ БЛОКЕ ---- */
     .gallery-photo {
         position: relative;
         width: 100%;
@@ -295,7 +295,7 @@
         opacity: 1;
     }
 
-    /* ---- ФОТО В БЛОКЕ ЛОКАЦИИ (овальное) ---- */
+    /* ---- ФОТО В БЛОКЕ ЛОКАЦИИ ---- */
     .location-photo {
         width: 100%;
         max-width: 500px;
@@ -336,7 +336,7 @@
         opacity: 0.85;
     }
 
-    /* ---- КНОПКА КАРТЫ (сплошная голубая) ---- */
+    /* ---- КНОПКА КАРТЫ ---- */
     .btn-map {
         display: inline-flex;
         align-items: center;
@@ -382,7 +382,6 @@
         height: auto;
     }
 
-    /* Текст поверх фото — БЕЗ подложек и плашек, голубой */
     .timeline-overlay {
         position: absolute;
         inset: 0;
@@ -390,7 +389,7 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: clamp(8px, 1.6vh, 22px);   /* уменьшенные отступы между событиями */
+        gap: clamp(8px, 1.6vh, 22px);
         padding: 7% 8%;
         text-align: center;
         pointer-events: none;
@@ -463,6 +462,219 @@
         transform: translateY(-4px) scale(1.05);
     }
 
+    /* ================= ПОЖЕЛАНИЯ ================= */
+    .wishes-text {
+        font-family: 'SecessionLight', Georgia, serif;
+        font-size: clamp(18px, 2.4vw, 32px);
+        line-height: 1.5;
+        color: #3E8FBF;
+        max-width: 780px;
+        margin: 0;
+    }
+
+    /* Фото перед кнопкой «Подробнее» */
+    .wishes-photo {
+        width: 100%;
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
+    .wishes-photo img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .btn-wishes {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'SecessionLight', Georgia, serif;
+        font-size: clamp(15px, 2vw, 20px);
+        font-weight: 400;
+        letter-spacing: 0.5px;
+        padding: 18px 52px;
+        border: 2px solid #3E8FBF;
+        border-radius: 60px;
+        cursor: pointer;
+        color: #3E8FBF;
+        background: transparent;
+        text-decoration: none;
+        transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        outline: none;
+        -webkit-appearance: none;
+        appearance: none;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+    }
+
+    .btn-wishes:hover {
+        background: #3E8FBF;
+        color: #ffffff;
+        transform: translateY(-2px) scale(1.03);
+        box-shadow: 0 14px 36px rgba(62, 143, 191, 0.45);
+    }
+
+    .btn-wishes:active { transform: translateY(0) scale(1); }
+
+    /* ================= МОДАЛЬНОЕ ОКНО ================= */
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: rgba(26, 26, 46, 0.72);
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .modal-overlay.open {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .modal {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        max-height: 86vh;
+        overflow-y: auto;
+        background: #fdfaf2;
+        border-radius: 28px;
+        padding: clamp(26px, 5vw, 48px) clamp(20px, 4vw, 44px);
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
+        color: #3E8FBF;
+        text-align: center;
+        transform: translateY(30px) scale(0.96);
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-overlay.open .modal {
+        transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+        position: absolute;
+        top: 14px;
+        right: 16px;
+        width: 40px;
+        height: 40px;
+        border: none;
+        background: transparent;
+        color: #3E8FBF;
+        font-size: 30px;
+        line-height: 1;
+        cursor: pointer;
+        border-radius: 50%;
+        transition: background 0.25s ease, transform 0.25s ease;
+        -webkit-tap-highlight-color: transparent;
+        font-family: Georgia, serif;
+    }
+
+    .modal-close:hover {
+        background: rgba(62, 143, 191, 0.12);
+        transform: rotate(90deg);
+    }
+
+    .modal h3 {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(28px, 4.5vw, 46px);
+        font-weight: 500;
+        color: #3E8FBF;
+        margin-bottom: clamp(18px, 3vh, 30px);
+        letter-spacing: 0.02em;
+    }
+
+    .modal-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(16px, 2.6vh, 24px);
+        text-align: left;
+    }
+
+    .modal-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .modal-item-title {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(20px, 2.8vw, 28px);
+        font-weight: 600;
+        color: #3E8FBF;
+        letter-spacing: 0.02em;
+    }
+
+    .modal-item-text {
+        font-family: 'SecessionLight', Georgia, serif;
+        font-size: clamp(16px, 2vw, 22px);
+        line-height: 1.45;
+        color: #3E8FBF;
+        opacity: 0.92;
+    }
+
+    /* ---- Пункт «Подарки» с летающим фото ---- */
+    .modal-item-gift {
+        position: relative;
+        overflow: hidden;
+        padding: 4px 0;
+    }
+
+    .modal-item-gift .modal-item-title,
+    .modal-item-gift .modal-item-text {
+        position: relative;
+        z-index: 1;
+    }
+
+    .gift-fly {
+        position: absolute;
+        top: 50%;
+        left: 100%;
+        width: 44px;
+        height: auto;
+        opacity: 0;
+        transform: translateY(-50%);
+        pointer-events: none;
+        z-index: 0;
+        will-change: left, transform, opacity;
+    }
+
+    .modal-overlay.open .gift-fly {
+        animation: giftFly 6s linear infinite;
+    }
+
+    /* Траектория: справа налево с лёгкой дугой и поворотом */
+    @keyframes giftFly {
+        0% {
+            left: 100%;
+            transform: translateY(-50%) rotate(10deg);
+            opacity: 0;
+        }
+        12% {
+            opacity: 1;
+        }
+        50% {
+            transform: translateY(-85%) rotate(-3deg);
+            opacity: 1;
+        }
+        88% {
+            opacity: 1;
+        }
+        100% {
+            left: -60px;
+            transform: translateY(-50%) rotate(-10deg);
+            opacity: 0;
+        }
+    }
+
     /* ---- АНИМАЦИЯ ПОЯВЛЕНИЯ СНИЗУ ВВЕРХ ---- */
     .reveal-up {
         opacity: 0;
@@ -530,7 +742,6 @@
                 <a class="btn-map reveal-up delay-3" id="mapBtn" href="#" target="_blank" rel="noopener">Показать на карте</a>
             </section>
 
-            <!-- ================= ТАЙМИНГ И СОБЫТИЯ ================= -->
             <section class="timeline-block">
                 <h2 class="reveal-up">Тайминг и события</h2>
 
@@ -561,7 +772,6 @@
                 </div>
             </section>
 
-            <!-- ================= ДРЕСС-КОД ================= -->
             <section class="dresscode-block">
                 <h2 class="reveal-up">Дресс-код</h2>
                 <p class="dresscode-text reveal-up delay-1">
@@ -571,14 +781,68 @@
                 <div class="palette reveal-up delay-2">
                     <div class="swatch" style="background:#3E8FBF;"></div>
                     <div class="swatch" style="background:#A7C4D9;"></div>
-                    <div class="swatch" style="background:#E8DCC8;"></div>
+                    <div class="swatch" style="background:#D9B3B3;"></div>
                     <div class="swatch" style="background:#C9B79C;"></div>
                     <div class="swatch" style="background:#8C7B6B;"></div>
                 </div>
             </section>
 
+            <!-- ================= ПОЖЕЛАНИЯ ================= -->
+            <section class="wishes-block">
+                <h2 class="reveal-up">Пожелания</h2>
+                <p class="wishes-text reveal-up delay-1">
+                    Чтобы наш праздник прошёл легко и приятно, мы подготовили несколько
+                    небольших пожеланий для гостей.
+                </p>
+                <div class="wishes-photo reveal-up delay-2">
+                    <img src="4.png" alt="Пожелания">
+                </div>
+                <button class="btn-wishes reveal-up delay-3" id="wishesBtn">Подробнее</button>
+            </section>
+
         </div>
 
+    </div>
+
+    <!-- ================= МОДАЛЬНОЕ ОКНО ================= -->
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal">
+            <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+            <h3 id="modalTitle">Наши пожелания</h3>
+            <ul class="modal-list">
+                <li class="modal-item">
+                    <span class="modal-item-title">Дети</span>
+                    <span class="modal-item-text">
+                        Мы очень любим детей, но этот вечер хотим провести в кругу взрослых.
+                        Пожалуйста, заранее позаботьтесь о том, где ваши малыши проведут этот вечер.
+                    </span>
+                </li>
+                <li class="modal-item">
+                    <span class="modal-item-title">Цветы</span>
+                    <span class="modal-item-text">
+                        Вместо букетов мы будем рады бутылке хорошего вина или вкладу
+                        в нашу семейную копилку. Если хотите цветы — отдайте предпочтение
+                        белым и голубым оттенкам.
+                    </span>
+                </li>
+                <li class="modal-item modal-item-gift">
+                    <span class="modal-item-title">Подарки</span>
+                    <span class="modal-item-text">
+                        Самый ценный подарок — ваше присутствие. Если хотите порадовать нас
+                        чем-то материальным, мы будем благодарны за вклад в наше
+                        свадебное путешествие.
+                    </span>
+                    <img src="4.png" alt="" class="gift-fly" aria-hidden="true">
+                </li>
+                <li class="modal-item">
+                    <span class="modal-item-title">Напитки</span>
+                    <span class="modal-item-text">
+                        На столах будут как алкогольные, так и безалкогольные напитки —
+                        каждый найдёт то, что ему по душе.
+                    </span>
+                </li>
+            </ul>
+        </div>
     </div>
 
 <script>
@@ -590,8 +854,11 @@
     const galleryPhoto  = document.getElementById('galleryPhoto');
     const galleryImg    = document.getElementById('galleryImg');
     const mapBtn        = document.getElementById('mapBtn');
+    const wishesBtn     = document.getElementById('wishesBtn');
+    const modalOverlay  = document.getElementById('modalOverlay');
+    const modalClose    = document.getElementById('modalClose');
 
-    /* Адрес для карты — меняй здесь при необходимости */
+    /* Адрес для карты */
     const ADDRESS = 'ул. Парковая, 12, г. Москва';
 
     mapBtn.addEventListener('click', (e) => {
@@ -600,7 +867,31 @@
         window.open(url, '_blank', 'noopener');
     });
 
-    /* Предзагрузка картинки для мгновенного старта осколков */
+    /* ================= МОДАЛЬНОЕ ОКНО ================= */
+    function openModal() {
+        modalOverlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        modalOverlay.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    wishesBtn.addEventListener('click', openModal);
+    modalClose.addEventListener('click', closeModal);
+
+    modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalOverlay.classList.contains('open')) {
+            closeModal();
+        }
+    });
+
+    /* Предзагрузка картинки */
     const preloadImg = new Image();
     preloadImg.src = IMG_SRC;
 
@@ -677,12 +968,10 @@
                 }
             }
 
-            /* Сначала рисуем осколки на canvas (идентично фону) */
             for (const p of pieces) {
                 ctx.drawImage(off, p.sx, p.sy, p.sw, p.sh, p.x, p.y, p.sw, p.sh);
             }
 
-            /* ТЕПЕРЬ показываем reveal и скрываем фон — избегаем "двойного" появления */
             bgEl.style.display = 'none';
             revealSection.classList.add('show');
             document.documentElement.classList.add('revealed');
