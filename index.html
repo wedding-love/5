@@ -382,7 +382,6 @@
         margin: 0;
     }
 
-    /* Фото перед кнопкой «Подробнее» — уменьшено вдвое */
     .wishes-photo {
         width: 100%;
         max-width: 210px;
@@ -393,9 +392,9 @@
         display: block;
         width: 100%;
         height: auto;
+        will-change: transform;
     }
 
-    /* Кнопка «Подробнее» — с заливкой */
     .btn-wishes {
         display: inline-flex;
         align-items: center;
@@ -550,80 +549,14 @@
     .gift-fly {
         position: absolute;
         top: 50%;
-        left: -60px;
+        left: 100%;
         width: 42px;
         height: auto;
         opacity: 0;
         transform: translateY(-50%);
         pointer-events: none;
         z-index: 0;
-        will-change: left, transform, opacity;
-    }
-
-    .modal-overlay.open .gift-fly {
-        animation: giftFly 14s linear infinite;
-    }
-
-    /* «Птичья» траектория: слева направо, неровно, медленно, бесконечно */
-    @keyframes giftFly {
-        0% {
-            left: -60px;
-            transform: translateY(-50%) rotate(-10deg);
-            opacity: 0;
-        }
-        6% {
-            opacity: 1;
-        }
-        10% {
-            left: 6%;
-            transform: translateY(-72%) rotate(7deg);
-        }
-        18% {
-            left: 16%;
-            transform: translateY(-38%) rotate(-6deg);
-        }
-        26% {
-            left: 26%;
-            transform: translateY(-78%) rotate(9deg);
-        }
-        34% {
-            left: 34%;
-            transform: translateY(-42%) rotate(-5deg);
-        }
-        42% {
-            left: 44%;
-            transform: translateY(-74%) rotate(8deg);
-        }
-        50% {
-            left: 52%;
-            transform: translateY(-40%) rotate(-7deg);
-        }
-        58% {
-            left: 62%;
-            transform: translateY(-76%) rotate(6deg);
-        }
-        66% {
-            left: 70%;
-            transform: translateY(-44%) rotate(-8deg);
-        }
-        74% {
-            left: 80%;
-            transform: translateY(-70%) rotate(9deg);
-        }
-        82% {
-            left: 88%;
-            transform: translateY(-46%) rotate(-6deg);
-        }
-        90% {
-            left: 96%;
-            transform: translateY(-66%) rotate(7deg);
-            opacity: 1;
-        }
-        100% {
-            left: 100%;
-            transform: translateY(-50%) rotate(-4deg);
-            opacity: 0;
-        }
+        will-change: left, top, transform, opacity;
     }
 
     /* ---- АНИМАЦИЯ ПОЯВЛЕНИЯ СНИЗУ ВВЕРХ ---- */
@@ -728,7 +661,7 @@
                     небольших пожеланий для гостей.
                 </p>
                 <div class="wishes-photo reveal-up delay-2">
-                    <img src="4.png" alt="Пожелания">
+                    <img src="4.png" alt="Пожелания" id="wishesPhotoImg">
                 </div>
                 <button class="btn-wishes reveal-up delay-3" id="wishesBtn">Подробнее</button>
             </section>
@@ -765,7 +698,7 @@
                         чем-то материальным, мы будем благодарны за вклад в наше
                         свадебное путешествие.
                     </span>
-                    <img src="4.png" alt="" class="gift-fly" aria-hidden="true">
+                    <img src="4.png" alt="" class="gift-fly" id="giftFly" aria-hidden="true">
                 </li>
                 <li class="modal-item">
                     <span class="modal-item-title">Напитки</span>
@@ -786,6 +719,8 @@
     const wishesBtn     = document.getElementById('wishesBtn');
     const modalOverlay  = document.getElementById('modalOverlay');
     const modalClose    = document.getElementById('modalClose');
+    const giftFly       = document.getElementById('giftFly');
+    const wishesPhotoImg = document.getElementById('wishesPhotoImg');
 
     /* Адрес для карты */
     const ADDRESS = 'ул. Парковая, 12, г. Москва';
@@ -796,15 +731,76 @@
         window.open(url, '_blank', 'noopener');
     });
 
+    /* ================= JS-ПОЛЁТ ФОТО В «ПОДАРКАХ» ================= */
+    let giftRaf = null;
+
+    function startGiftFly() {
+        if (!giftFly) return;
+        stopGiftFly();
+
+        const parent = giftFly.parentElement;
+        const DURATION = 14000; // мс на один пролёт, медленно
+        const startTime = performance.now();
+
+        function step(now) {
+            const p = ((now - startTime) % DURATION) / DURATION; // 0..1
+
+            const parentW = parent.clientWidth;
+            const parentH = parent.clientHeight;
+            const imgW = giftFly.offsetWidth || 42;
+
+            /* X: справа налево */
+            const x = parentW - p * (parentW + imgW);
+
+            /* Y: волнистая «птичья» траектория (3 полных волны) */
+            const baseY = parentH * 0.38;
+            const ampY  = parentH * 0.18;
+            const wave  = Math.sin(p * Math.PI * 6);
+            const y     = baseY + wave * ampY;
+
+            /* Наклон синхронно с волной */
+            const rot = wave * 14;
+
+            /* Плавное появление/исчезновение на краях */
+            let alpha = 1;
+            if (p < 0.08)      alpha = p / 0.08;
+            else if (p > 0.92) alpha = (1 - p) / 0.08;
+
+            giftFly.style.left = x + 'px';
+            giftFly.style.top = y + 'px';
+            giftFly.style.opacity = alpha;
+            giftFly.style.transform = 'translateY(-50%) rotate(' + rot + 'deg)';
+
+            giftRaf = requestAnimationFrame(step);
+        }
+
+        giftRaf = requestAnimationFrame(step);
+    }
+
+    function stopGiftFly() {
+        if (giftRaf) {
+            cancelAnimationFrame(giftRaf);
+            giftRaf = null;
+        }
+        if (giftFly) {
+            giftFly.style.left = '100%';
+            giftFly.style.top = '50%';
+            giftFly.style.opacity = '0';
+            giftFly.style.transform = 'translateY(-50%) rotate(0deg)';
+        }
+    }
+
     /* ================= МОДАЛЬНОЕ ОКНО ================= */
     function openModal() {
         modalOverlay.classList.add('open');
         document.body.style.overflow = 'hidden';
+        requestAnimationFrame(() => startGiftFly());
     }
 
     function closeModal() {
         modalOverlay.classList.remove('open');
         document.body.style.overflow = '';
+        stopGiftFly();
     }
 
     wishesBtn.addEventListener('click', openModal);
@@ -819,6 +815,18 @@
             closeModal();
         }
     });
+
+    /* ================= ЛЁГКОЕ JS-ПОКАЧИВАНИЕ ФОТО 4.png В «ПОЖЕЛАНИЯХ» ================= */
+    if (wishesPhotoImg) {
+        const t0 = performance.now();
+        function floatStep(now) {
+            const t = (now - t0) / 1000;
+            const y = Math.sin(t * 1.4) * 7; // ±7px, период ≈ 4.5с
+            wishesPhotoImg.style.transform = 'translateY(' + y + 'px)';
+            requestAnimationFrame(floatStep);
+        }
+        requestAnimationFrame(floatStep);
+    }
 
     /* ================= ПОКАЗ ПРИГЛАШЕНИЯ СРАЗУ ================= */
     revealSection.classList.add('show');
