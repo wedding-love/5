@@ -427,7 +427,7 @@
     .wishes-photo {
         width: 100%;
         max-width: 210px;
-        margin: 0 auto 28px;         /* отступ снизу до кнопки «Подробнее» */
+        margin: 0 auto 28px;
     }
 
     .wishes-photo img {
@@ -1388,7 +1388,7 @@
         requestAnimationFrame(animate);
     }
 
-    /* ================= ПОЯВЛЕНИЕ ТЕКСТА / СВОТЧЕЙ ================= */
+    /* ================= ПОЯВЛЕНИЕ ТЕКСТА СНИЗУ ВВЕРХ ================= */
     if ('IntersectionObserver' in window) {
         const textObserver = new IntersectionObserver((entries) => {
             for (const entry of entries) {
@@ -1399,14 +1399,48 @@
             }
         }, { threshold: 0.15 });
 
-        document.querySelectorAll('.reveal-up, .snake').forEach(el => {
+        document.querySelectorAll('.reveal-up').forEach(el => {
             textObserver.observe(el);
         });
     } else {
-        document.querySelectorAll('.reveal-up, .snake').forEach(el => {
+        document.querySelectorAll('.reveal-up').forEach(el => {
             el.classList.add('visible');
         });
     }
+
+    /* ================= ДРЕСС-КОД: ПАЛИТРА ЗМЕЙКОЙ ТОЛЬКО ПРИ ПОЛНОЙ ВИДИМОСТИ ================= */
+    (function initPaletteSnake() {
+        const palette = document.querySelector('.palette');
+        if (!palette) return;
+
+        let paletteDone = false;
+
+        function activatePalette() {
+            if (paletteDone) return;
+            paletteDone = true;
+            /* Все свотчи получают .visible одновременно — а CSS-задержки
+               (--d: 0s / .15s / .3s / .45s / .6s) и чередование
+               nth-child(odd/even) делают «змейку». */
+            palette.querySelectorAll('.snake').forEach(el => {
+                el.classList.add('visible');
+            });
+        }
+
+        if ('IntersectionObserver' in window) {
+            const paletteObserver = new IntersectionObserver((entries) => {
+                for (const entry of entries) {
+                    if (entry.isIntersecting) {
+                        activatePalette();
+                        paletteObserver.disconnect();
+                    }
+                }
+            }, { threshold: 0.95 });
+
+            paletteObserver.observe(palette);
+        } else {
+            activatePalette();
+        }
+    })();
 
     /* ================= СНЕЖИНКИ ================= */
     function initSnow() {
