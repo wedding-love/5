@@ -80,7 +80,7 @@
 
     .names {
         font-family: 'PrincessDiana', Georgia, serif;
-        font-size: clamp(34px, 6vw, 86px);
+        font-size: clamp(44px, 8vw, 118px);
         font-weight: 400;
         letter-spacing: 0.04em;
         white-space: nowrap;
@@ -94,7 +94,7 @@
 
     .date {
         font-family: 'PrincessDiana', Georgia, serif;
-        font-size: clamp(28px, 5.5vw, 76px);
+        font-size: clamp(36px, 7vw, 100px);
         font-weight: 400;
         letter-spacing: 0.12em;
         white-space: nowrap;
@@ -471,7 +471,7 @@
     }
 
     .survey-legend {
-        font-family: 'PrincessDiana', Georgia, serif;
+        font-family: 'Evolventa', Georgia, serif;
         font-size: clamp(20px, 2.4vw, 28px);
         font-weight: 400;
         color: #3E8FBF;
@@ -661,7 +661,7 @@
     }
 
     .contact-name {
-        font-family: 'PrincessDiana', Georgia, serif;
+        font-family: 'Evolventa', Georgia, serif;
         font-size: clamp(15px, 3.2vw, 28px);
         font-weight: 400;
         letter-spacing: 0.04em;
@@ -969,31 +969,32 @@
                         </div>
                     </div>
 
+                    <!-- Напитки: чекбоксы — можно выбрать несколько -->
                     <div class="survey-card">
-                        <div class="survey-legend">Предпочтения по напиткам</div>
+                        <div class="survey-legend">Предпочтения по напиткам (можно несколько)</div>
                         <div class="survey-options">
                             <label class="survey-option">
-                                <input type="radio" name="drink" value="champagne">
+                                <input type="checkbox" name="drink" value="champagne">
                                 <span class="survey-option-mark"></span>
                                 <span class="survey-option-text">Шампанское</span>
                             </label>
                             <label class="survey-option">
-                                <input type="radio" name="drink" value="red">
+                                <input type="checkbox" name="drink" value="red">
                                 <span class="survey-option-mark"></span>
                                 <span class="survey-option-text">Красное вино</span>
                             </label>
                             <label class="survey-option">
-                                <input type="radio" name="drink" value="white">
+                                <input type="checkbox" name="drink" value="white">
                                 <span class="survey-option-mark"></span>
                                 <span class="survey-option-text">Белое вино</span>
                             </label>
                             <label class="survey-option">
-                                <input type="radio" name="drink" value="strong">
+                                <input type="checkbox" name="drink" value="strong">
                                 <span class="survey-option-mark"></span>
                                 <span class="survey-option-text">Крепкий алкоголь</span>
                             </label>
                             <label class="survey-option">
-                                <input type="radio" name="drink" value="soft">
+                                <input type="checkbox" name="drink" value="soft">
                                 <span class="survey-option-mark"></span>
                                 <span class="survey-option-text">Безалкогольные напитки</span>
                             </label>
@@ -1227,7 +1228,8 @@
             surveyThanks.classList.add('visible');
 
             setTimeout(() => {
-                surveyForm.querySelectorAll('input[type="radio"]').forEach(i => {
+                /* сброс и радио, и чекбоксов */
+                surveyForm.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(i => {
                     i.checked = false;
                 });
                 const nameInput = surveyForm.querySelector('input[name="fullname"]');
