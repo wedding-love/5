@@ -192,13 +192,33 @@
         transform: translateX(0);
     }
 
-    /* ---- ОБЁРТКА ДЛЯ БЕЛЫХ БЛОКОВ СО СНЕЖИНКАМИ ---- */
+    /* ================= КНИЖНЫЙ ФОН С ПОТЁРТОСТЯМИ ================= */
     .snow-wrapper {
         position: relative;
         width: 100%;
-        background: #ffffff;
         overflow: hidden;
-        isolation: isolate;             /* изолируем стек контекстов */
+        isolation: isolate;
+        background-color: #ede1c5;
+        background-image:
+            radial-gradient(ellipse at 12% 22%, rgba(139, 108, 66, 0.18) 0%, transparent 28%),
+            radial-gradient(ellipse at 88% 78%, rgba(139, 108, 66, 0.18) 0%, transparent 32%),
+            radial-gradient(ellipse at 78% 15%, rgba(120, 90, 50, 0.12) 0%, transparent 22%),
+            radial-gradient(ellipse at 25% 88%, rgba(120, 90, 50, 0.12) 0%, transparent 28%),
+            radial-gradient(ellipse at center, transparent 45%, rgba(139, 108, 66, 0.16) 100%),
+            linear-gradient(170deg, #f5edd8 0%, #ede1c5 45%, #e5d5b3 100%);
+        box-shadow: inset 0 0 120px rgba(139, 108, 66, 0.25);
+    }
+
+    /* Шумовая текстура (потертости) */
+    .snow-wrapper::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.32;
+        background-image: url("data:image/svg+xml,%3Csvg%20viewBox='0%200%20200%20200'%20xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.9'%20numOctaves='3'%20stitchTiles='stitch'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23n)'/%3E%3C/svg%3E");
+        mix-blend-mode: multiply;
+        z-index: 0;
     }
 
     .snow-canvas {
@@ -206,15 +226,15 @@
         inset: 0;
         width: 100%;
         height: 100%;
-        z-index: 0;
+        z-index: 1;
         pointer-events: none;
     }
 
-    /* ---- ОБЩЕЕ ДЛЯ БЕЛЫХ БЛОКОВ ---- */
+    /* ---- ОБЩЕЕ ДЛЯ БЛОКОВ ---- */
     .white-block,
     .location-block {
         position: relative;
-        z-index: 2;                     /* точно выше снежинок */
+        z-index: 2;
         width: 100%;
         color: #3E8FBF;
         display: flex;
@@ -222,8 +242,8 @@
         align-items: center;
         justify-content: center;
         text-align: center;
-        padding: 7vh 24px 8vh;
-        gap: clamp(24px, 4vh, 56px);
+        padding: 4vh 24px 4vh;
+        gap: clamp(16px, 2.5vh, 34px);
     }
 
     .white-block h2,
@@ -253,7 +273,7 @@
         width: 100%;
         max-width: 600px;
         margin: 0 auto;
-        background: #ffffff;            /* белая подложка — снег не просвечивает */
+        background: #ede1c5;             /* бумажная подложка — снег не просвечивает */
     }
 
     .gallery-photo img {
@@ -261,7 +281,6 @@
         width: 100%;
         height: auto;
         opacity: 0;
-        background: #ffffff;
     }
 
     .gallery-photo.revealed img {
@@ -271,13 +290,13 @@
     /* ---- ФОТО В БЛОКЕ ЛОКАЦИИ (овальное) ---- */
     .location-photo {
         width: 100%;
-        max-width: 520px;
+        max-width: 500px;
         aspect-ratio: 4 / 3;
-        border-radius: 50%;              /* овал */
+        border-radius: 50%;
         overflow: hidden;
-        background: #ffffff;
+        background: #ede1c5;
         margin: 0 auto;
-        box-shadow: 0 10px 40px rgba(62, 143, 191, 0.18);
+        box-shadow: 0 10px 40px rgba(139, 108, 66, 0.3);
     }
 
     .location-photo img {
@@ -285,25 +304,31 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        background: #ffffff;
     }
 
-    /* ---- АДРЕС В ОДНУ СТРОКУ ---- */
+    /* ---- АДРЕС (крупнее + доп. информация) ---- */
     .address {
         display: flex;
-        flex-direction: row;
+        flex-direction: column;
         align-items: center;
-        justify-content: center;
-        flex-wrap: nowrap;
-        gap: 12px;
-        white-space: nowrap;
+        gap: 10px;
         font-family: 'SecessionLight', Georgia, serif;
-        font-size: clamp(20px, 2.6vw, 34px);
-        line-height: 1.5;
         color: #3E8FBF;
     }
 
-    /* ---- КНОПКА КАРТЫ ---- */
+    .address-line {
+        font-size: clamp(22px, 3.2vw, 42px);
+        line-height: 1.35;
+        white-space: nowrap;
+    }
+
+    .address-extra {
+        font-size: clamp(18px, 2.4vw, 32px);
+        line-height: 1.4;
+        opacity: 0.85;
+    }
+
+    /* ---- КНОПКА КАРТЫ (сплошная голубая) ---- */
     .btn-map {
         display: inline-flex;
         align-items: center;
@@ -316,20 +341,21 @@
         border: 2px solid #3E8FBF;
         border-radius: 60px;
         cursor: pointer;
-        color: #3E8FBF;
-        background: #ffffff;             /* белая подложка — снег не просвечивает */
+        color: #ffffff;
+        background: #3E8FBF;             /* сплошная голубая */
         text-decoration: none;
-        transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
         outline: none;
         -webkit-tap-highlight-color: transparent;
         user-select: none;
+        box-shadow: 0 8px 26px rgba(62, 143, 191, 0.4);
     }
 
     .btn-map:hover {
-        background: #3E8FBF;
-        color: #ffffff;
+        background: #2E7AA8;
+        border-color: #2E7AA8;
         transform: translateY(-2px) scale(1.03);
-        box-shadow: 0 8px 28px rgba(62, 143, 191, 0.4);
+        box-shadow: 0 14px 36px rgba(62, 143, 191, 0.55);
     }
 
     .btn-map:active { transform: translateY(0) scale(1); }
@@ -390,13 +416,14 @@
             <section class="location-block">
                 <h2 class="reveal-up">Локация</h2>
                 <div class="address reveal-up delay-1">
-                    <span>ул. Парковая, 12,</span>
-                    <span>г. Москва</span>
+                    <span class="address-line">ул. Парковая, 12, г. Москва</span>
+                    <span class="address-extra">Ресторан «Сказочный замок»</span>
+                    <span class="address-extra">Сбор гостей: 15:30</span>
                 </div>
-                <a class="btn-map reveal-up delay-2" id="mapBtn" href="#" target="_blank" rel="noopener">Показать на карте</a>
-                <div class="location-photo reveal-up delay-3">
+                <div class="location-photo reveal-up delay-2">
                     <img src="2.png" alt="Место проведения">
                 </div>
+                <a class="btn-map reveal-up delay-3" id="mapBtn" href="#" target="_blank" rel="noopener">Показать на карте</a>
             </section>
 
         </div>
@@ -422,6 +449,10 @@
         window.open(url, '_blank', 'noopener');
     });
 
+    /* Предзагрузка картинки для мгновенного старта осколков */
+    const preloadImg = new Image();
+    preloadImg.src = IMG_SRC;
+
     let started = false;
 
     openBtn.addEventListener('click', () => {
@@ -429,11 +460,6 @@
         started = true;
 
         screen.classList.add('hide');
-
-        document.documentElement.classList.add('revealed');
-        revealSection.classList.add('show');
-
-        initSnow();
         setTimeout(shatterBackground, 400);
     });
 
@@ -500,12 +526,16 @@
                 }
             }
 
+            /* Сначала рисуем осколки на canvas (идентично фону) */
             for (const p of pieces) {
                 ctx.drawImage(off, p.sx, p.sy, p.sw, p.sh, p.x, p.y, p.sw, p.sh);
             }
 
+            /* ТЕПЕРЬ показываем reveal и скрываем фон — избегаем "двойного" появления */
             bgEl.style.display = 'none';
             revealSection.classList.add('show');
+            document.documentElement.classList.add('revealed');
+            initSnow();
 
             const start        = performance.now();
             const FLIGHT_TIME  = 4.2;
@@ -565,6 +595,8 @@
         img.onerror = () => {
             bgEl.style.display = 'none';
             revealSection.classList.add('show');
+            document.documentElement.classList.add('revealed');
+            initSnow();
             canvas.remove();
         };
 
@@ -715,7 +747,7 @@
         });
     }
 
-    /* ================= СНЕЖИНКИ (ТОЛЬКО ФОН, НЕ ПОВЕРХ КОНТЕНТА) ================= */
+    /* ================= СНЕЖИНКИ ================= */
     function initSnow() {
         const wrapper = document.getElementById('snowWrapper');
         if (!wrapper) return;
