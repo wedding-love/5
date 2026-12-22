@@ -1,1 +1,836 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Приглашение</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap');
 
+    @font-face {
+        font-family: 'SecessionLight';
+        src: url('ofont.ru_SecessionLight.ttf') format('truetype');
+        font-display: swap;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+        height: 100%;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    html.revealed {
+        overflow-y: auto;
+        overflow-x: hidden;
+        height: auto;
+        min-height: 100%;
+    }
+
+    body {
+        min-height: 100%;
+        width: 100%;
+        font-family: 'SecessionLight', Georgia, serif;
+        background: #1a1a2e;
+        color: #fff;
+        overflow-x: hidden;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ================= ПЕРВЫЙ ФОН ================= */
+    .bg {
+        position: fixed;
+        inset: 0;
+        background-color: #1a1a2e;
+        background-image: url("Акварельный замок в сказочных облаках.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        z-index: 0;
+        animation: slowZoom 25s ease-in-out infinite alternate;
+    }
+
+    @keyframes slowZoom {
+        from { transform: scale(1); }
+        to   { transform: scale(1.08); }
+    }
+
+    /* ================= ПЕРВЫЙ ЭКРАН ================= */
+    .screen {
+        position: fixed;
+        inset: 0;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        padding-left: 24px;
+        padding-right: 24px;
+        text-align: center;
+        transition: opacity 0.35s ease;
+    }
+
+    .screen.hide { opacity: 0; pointer-events: none; }
+
+    .title {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(28px, 5.2vw, 78px);
+        font-weight: 500;
+        line-height: 1.15;
+        letter-spacing: 0.01em;
+        color: #ffffff;
+        white-space: nowrap;
+        opacity: 0;
+        animation: fadeUp 1.2s ease 0.3s forwards;
+    }
+
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(35px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-wrap {
+        opacity: 0;
+        animation: fadeUp 1.2s ease 0.9s forwards;
+    }
+
+    /* ================= КНОПКА ================= */
+    .btn {
+        font-family: inherit;
+        font-size: clamp(15px, 2vw, 20px);
+        font-weight: 400;
+        letter-spacing: 0.5px;
+        padding: 18px 52px;
+        border: 2px solid #ffffff;
+        border-radius: 60px;
+        cursor: pointer;
+        color: #1a1a2e;
+        background: #ffffff;
+        transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        outline: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn:focus, .btn:focus-visible, .btn:active { outline: none; }
+
+    .btn:hover {
+        background: #f0f0f0;
+        transform: translateY(-2px) scale(1.03);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn:active { transform: translateY(0) scale(1); }
+
+    /* ================= REVEAL SECTION ================= */
+    .reveal-section {
+        position: relative;
+        z-index: 1;
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .reveal-section.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* ---- ФОТО-БЛОК (имена и дата) ---- */
+    .photo-block {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        overflow: hidden;
+        background-color: #1a1a2e;
+        background-image: url("Хрустальная туфелька у замка.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 12vh;
+        gap: clamp(14px, 2.5vh, 36px);
+        text-align: center;
+        padding-left: 12px;
+        padding-right: 12px;
+        color: #ffffff;
+    }
+
+    .names {
+        font-size: clamp(34px, 6vw, 86px);
+        font-weight: 400;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+        opacity: 0;
+        transform: translateX(-60vw);
+        transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+    }
+
+    .date {
+        font-size: clamp(28px, 5.5vw, 76px);
+        font-weight: 400;
+        letter-spacing: 0.12em;
+        white-space: nowrap;
+        text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+        opacity: 0;
+        transform: translateX(60vw);
+        transition: opacity 2s ease-out, transform 2s ease-out;
+    }
+
+    .reveal-section.show .names,
+    .reveal-section.show .date {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    /* ---- ОБЁРТКА ДЛЯ БЕЛЫХ БЛОКОВ СО СНЕЖИНКАМИ ---- */
+    .snow-wrapper {
+        position: relative;
+        width: 100%;
+        background: #ffffff;
+        overflow: hidden;
+    }
+
+    .snow-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    /* ---- ОБЩЕЕ ДЛЯ БЕЛЫХ БЛОКОВ ---- */
+    .white-block,
+    .location-block {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        color: #3E8FBF;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 7vh 24px 8vh;
+        gap: clamp(24px, 4vh, 56px);
+    }
+
+    .white-block h2,
+    .location-block h2 {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(36px, 6vw, 86px);
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        color: #3E8FBF;
+        line-height: 1.2;
+        margin: 0;
+    }
+
+    .white-block p {
+        font-family: 'SecessionLight', Georgia, serif;
+        font-size: clamp(20px, 2.6vw, 34px);
+        font-weight: 400;
+        line-height: 1.55;
+        color: #3E8FBF;
+        max-width: 900px;
+        margin: 0;
+    }
+
+    /* ---- ФОТО В БЕЛОМ БЛОКЕ ---- */
+    .gallery-photo {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .gallery-photo img {
+        display: block;
+        width: 100%;
+        height: auto;
+        opacity: 0;
+    }
+
+    .gallery-photo.revealed img {
+        opacity: 1;
+    }
+
+    /* ---- ФОТО В БЛОКЕ ЛОКАЦИИ ---- */
+    .location-photo {
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .location-photo img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    /* ---- АДРЕС ---- */
+    .address {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        font-family: 'SecessionLight', Georgia, serif;
+        font-size: clamp(20px, 2.6vw, 34px);
+        line-height: 1.5;
+        color: #3E8FBF;
+    }
+
+    /* ---- КНОПКА КАРТЫ ---- */
+    .btn-map {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'SecessionLight', Georgia, serif;
+        font-size: clamp(15px, 2vw, 20px);
+        font-weight: 400;
+        letter-spacing: 0.5px;
+        padding: 18px 52px;
+        border: 2px solid #3E8FBF;
+        border-radius: 60px;
+        cursor: pointer;
+        color: #3E8FBF;
+        background: transparent;
+        text-decoration: none;
+        transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        outline: none;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+    }
+
+    .btn-map:hover {
+        background: #3E8FBF;
+        color: #ffffff;
+        transform: translateY(-2px) scale(1.03);
+        box-shadow: 0 8px 28px rgba(62, 143, 191, 0.4);
+    }
+
+    .btn-map:active { transform: translateY(0) scale(1); }
+
+    /* ---- АНИМАЦИЯ ПОЯВЛЕНИЯ СНИЗУ ВВЕРХ ---- */
+    .reveal-up {
+        opacity: 0;
+        transform: translateY(60px);
+        transition: opacity 1s ease-out, transform 1s ease-out;
+    }
+
+    .reveal-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .reveal-up.delay-1 { transition-delay: 0.25s; }
+    .reveal-up.delay-2 { transition-delay: 0.5s; }
+    .reveal-up.delay-3 { transition-delay: 0.75s; }
+
+    /* ================= CANVAS ОСКОЛКОВ ================= */
+    .shatter-canvas {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        pointer-events: none;
+    }
+</style>
+</head>
+<body>
+
+    <div class="bg" id="bg"></div>
+
+    <main class="screen" id="screen">
+        <h1 class="title">Вы получили приглашение!</h1>
+        <div class="btn-wrap">
+            <button class="btn" id="openBtn">Открыть приглашение</button>
+        </div>
+    </main>
+
+    <div class="reveal-section" id="revealSection">
+
+        <section class="photo-block">
+            <div class="names">Андрей и Ксения</div>
+            <div class="date">08.08.2027</div>
+        </section>
+
+        <div class="snow-wrapper" id="snowWrapper">
+
+            <section class="white-block">
+                <h2 class="reveal-up" id="wbTitle">Дорогие близкие!</h2>
+                <p class="reveal-up delay-1" id="wbText">В этот важный для нас день мы хотим разделить с вами нашу радость и приглашаем вас стать частью самого счастливого события в нашей жизни — дня нашей свадьбы. Ваше присутствие согреет этот праздник и сделает его по-настоящему тёплым и незабываемым!</p>
+                <div class="gallery-photo" id="galleryPhoto">
+                    <img src="Сказочная дата в голубом стекле.png" alt="Дата свадьбы" id="galleryImg">
+                </div>
+            </section>
+
+            <section class="location-block">
+                <h2 class="reveal-up">Локация</h2>
+                <div class="location-photo reveal-up delay-1">
+                    <img src="Сказочный замок в голубых тонах.png" alt="Место проведения">
+                </div>
+                <div class="address reveal-up delay-2">
+                    <span>ул. Парковая, 12</span>
+                    <span>г. Москва</span>
+                </div>
+                <a class="btn-map reveal-up delay-3" id="mapBtn" href="#" target="_blank" rel="noopener">Показать на карте</a>
+            </section>
+
+        </div>
+
+    </div>
+
+<script>
+    const IMG_SRC       = 'Акварельный замок в сказочных облаках.png';
+    const bgEl          = document.getElementById('bg');
+    const screen        = document.getElementById('screen');
+    const openBtn       = document.getElementById('openBtn');
+    const revealSection = document.getElementById('revealSection');
+    const galleryPhoto  = document.getElementById('galleryPhoto');
+    const galleryImg    = document.getElementById('galleryImg');
+    const mapBtn        = document.getElementById('mapBtn');
+
+    /* Адрес для карты — меняй здесь при необходимости */
+    const ADDRESS = 'ул. Парковая, 12, г. Москва';
+
+    mapBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const url = 'https://yandex.ru/maps/?text=' + encodeURIComponent(ADDRESS);
+        window.open(url, '_blank', 'noopener');
+    });
+
+    let started = false;
+
+    openBtn.addEventListener('click', () => {
+        if (started) return;
+        started = true;
+
+        screen.classList.add('hide');
+
+        document.documentElement.classList.add('revealed');
+        revealSection.classList.add('show');
+
+        initSnow();
+        setTimeout(shatterBackground, 400);
+    });
+
+    /* ================= ОСКОЛКИ ПЕРВОГО ФОНА ================= */
+    function shatterBackground() {
+        const W = window.innerWidth;
+        const H = window.innerHeight;
+
+        const canvas = document.createElement('canvas');
+        canvas.className = 'shatter-canvas';
+        canvas.width  = W;
+        canvas.height = H;
+        document.body.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+
+        const img = new Image();
+
+        img.onload = () => {
+            const off = document.createElement('canvas');
+            off.width  = W;
+            off.height = H;
+            const octx = off.getContext('2d');
+
+            const scale = Math.max(W / img.width, H / img.height);
+            const dw = img.width  * scale;
+            const dh = img.height * scale;
+            const dx = (W - dw) / 2;
+            const dy = (H - dh) / 2;
+            octx.drawImage(img, dx, dy, dw, dh);
+
+            const TARGET = 22;
+            const cols = Math.max(30, Math.round(W / TARGET));
+            const rows = Math.max(24, Math.round(H / TARGET));
+            const pieceW = W / cols;
+            const pieceH = H / rows;
+
+            const cx = W / 2;
+            const cy = H / 2;
+            const pieces = [];
+
+            for (let y = 0; y < rows; y++) {
+                for (let x = 0; x < cols; x++) {
+                    const px = x * pieceW;
+                    const py = y * pieceH;
+                    const pcx = px + pieceW / 2;
+                    const pcy = py + pieceH / 2;
+
+                    const ddx = pcx - cx;
+                    const ddy = pcy - cy;
+                    const dist = Math.sqrt(ddx * ddx + ddy * ddy) || 1;
+
+                    const speed = 2.5 + Math.random() * 5.5;
+
+                    pieces.push({
+                        sx: px, sy: py, sw: pieceW, sh: pieceH,
+                        x: px,  y: py,
+                        vx: (ddx / dist) * speed * (0.6 + Math.random() * 0.7),
+                        vy: (ddy / dist) * speed * (0.6 + Math.random() * 0.7) - 1.2,
+                        rot: 0,
+                        vrot: (Math.random() - 0.5) * 0.18,
+                        alpha: 1,
+                        delay: (dist / Math.max(W, H)) * 0.9 + Math.random() * 0.25
+                    });
+                }
+            }
+
+            for (const p of pieces) {
+                ctx.drawImage(off, p.sx, p.sy, p.sw, p.sh, p.x, p.y, p.sw, p.sh);
+            }
+
+            bgEl.style.display = 'none';
+            revealSection.classList.add('show');
+
+            const start        = performance.now();
+            const FLIGHT_TIME  = 4.2;
+            const GRAVITY      = 0.22;
+
+            function animate(now) {
+                const t = (now - start) / 1000;
+                ctx.clearRect(0, 0, W, H);
+
+                let anyAlive = false;
+
+                for (const p of pieces) {
+                    const localT = t - p.delay;
+
+                    if (localT < 0) {
+                        ctx.drawImage(off, p.sx, p.sy, p.sw, p.sh, p.x, p.y, p.sw, p.sh);
+                        anyAlive = true;
+                        continue;
+                    }
+
+                    p.vx  *= 0.994;
+                    p.vy  *= 0.994;
+                    p.vy  += GRAVITY;
+
+                    p.x   += p.vx;
+                    p.y   += p.vy;
+                    p.rot += p.vrot;
+
+                    const lifeRatio = localT / FLIGHT_TIME;
+                    p.alpha = Math.max(0, 1 - Math.pow(lifeRatio, 1.6));
+
+                    if (p.alpha > 0) {
+                        anyAlive = true;
+                        ctx.save();
+                        ctx.globalAlpha = p.alpha;
+                        ctx.translate(p.x + p.sw / 2, p.y + p.sh / 2);
+                        ctx.rotate(p.rot);
+                        ctx.drawImage(
+                            off,
+                            p.sx, p.sy, p.sw, p.sh,
+                            -p.sw / 2, -p.sh / 2, p.sw, p.sh
+                        );
+                        ctx.restore();
+                    }
+                }
+
+                if (anyAlive) {
+                    requestAnimationFrame(animate);
+                } else {
+                    canvas.remove();
+                }
+            }
+
+            requestAnimationFrame(animate);
+        };
+
+        img.onerror = () => {
+            bgEl.style.display = 'none';
+            revealSection.classList.add('show');
+            canvas.remove();
+        };
+
+        img.src = IMG_SRC;
+    }
+
+    /* ================= ПОЯВЛЕНИЕ ФОТО ИЗ КУСОЧКОВ ================= */
+    let galleryStarted = false;
+
+    function isGalleryInView() {
+        const rect = galleryPhoto.getBoundingClientRect();
+        return rect.top < window.innerHeight * 0.8 && rect.bottom > 0;
+    }
+
+    function tryStartGallery() {
+        if (galleryStarted) return;
+        if (!galleryImg.complete || galleryImg.naturalWidth === 0) return;
+        if (!isGalleryInView()) return;
+
+        galleryStarted = true;
+        runGalleryAnimation();
+    }
+
+    galleryImg.addEventListener('load', tryStartGallery);
+
+    if (galleryImg.complete && galleryImg.naturalWidth > 0) {
+        tryStartGallery();
+    }
+
+    window.addEventListener('scroll', () => {
+        if (!galleryStarted) tryStartGallery();
+    }, { passive: true });
+
+    if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+            for (const e of entries) {
+                if (e.isIntersecting) {
+                    tryStartGallery();
+                    obs.disconnect();
+                }
+            }
+        }, { threshold: 0.3 });
+        obs.observe(galleryPhoto);
+    }
+
+    function runGalleryAnimation() {
+        const rect = galleryImg.getBoundingClientRect();
+        const W = Math.round(rect.width);
+        const H = Math.round(rect.height);
+        if (W === 0 || H === 0) return;
+
+        const canvas = document.createElement('canvas');
+        canvas.width  = W;
+        canvas.height = H;
+        canvas.style.position = 'absolute';
+        canvas.style.inset = '0';
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
+        canvas.style.pointerEvents = 'none';
+        galleryPhoto.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+
+        const off = document.createElement('canvas');
+        off.width  = W;
+        off.height = H;
+        const octx = off.getContext('2d');
+        octx.drawImage(galleryImg, 0, 0, W, H);
+
+        const TARGET = 18;
+        const cols = Math.max(20, Math.round(W / TARGET));
+        const rows = Math.max(20, Math.round(H / TARGET));
+
+        const colEdges = [];
+        for (let i = 0; i <= cols; i++) colEdges.push(Math.round(i * W / cols));
+        const rowEdges = [];
+        for (let i = 0; i <= rows; i++) rowEdges.push(Math.round(i * H / rows));
+
+        const pieces = [];
+        const maxDist = Math.sqrt(W * W / 4 + H * H / 4);
+
+        for (let y = 0; y < rows; y++) {
+            for (let x = 0; x < cols; x++) {
+                const sx = colEdges[x];
+                const sy = rowEdges[y];
+                const sw = colEdges[x + 1] - sx;
+                const sh = rowEdges[y + 1] - sy;
+                const pcx = sx + sw / 2;
+                const pcy = sy + sh / 2;
+                const ddx = pcx - W / 2;
+                const ddy = pcy - H / 2;
+                const dist = Math.sqrt(ddx * ddx + ddy * ddy) / maxDist;
+
+                pieces.push({
+                    sx, sy, sw, sh,
+                    delay: dist * 0.9 + Math.random() * 0.15
+                });
+            }
+        }
+
+        const FADE = 0.7;
+        const maxDelay = Math.max(...pieces.map(p => p.delay));
+        const totalTime = maxDelay + FADE + 0.1;
+
+        const start = performance.now();
+
+        function animate(now) {
+            const t = (now - start) / 1000;
+            ctx.clearRect(0, 0, W, H);
+
+            for (const p of pieces) {
+                const localT = t - p.delay;
+                if (localT < 0) continue;
+                const alpha = Math.min(1, localT / FADE);
+                if (alpha <= 0) continue;
+                ctx.globalAlpha = alpha;
+                ctx.drawImage(off, p.sx, p.sy, p.sw, p.sh, p.sx, p.sy, p.sw, p.sh);
+            }
+            ctx.globalAlpha = 1;
+
+            if (t < totalTime) {
+                requestAnimationFrame(animate);
+            } else {
+                galleryPhoto.classList.add('revealed');
+                canvas.remove();
+            }
+        }
+
+        requestAnimationFrame(animate);
+    }
+
+    /* ================= ПОЯВЛЕНИЕ ТЕКСТА СНИЗУ ВВЕРХ ================= */
+    if ('IntersectionObserver' in window) {
+        const textObserver = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    textObserver.unobserve(entry.target);
+                }
+            }
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal-up').forEach(el => {
+            textObserver.observe(el);
+        });
+    } else {
+        document.querySelectorAll('.reveal-up').forEach(el => {
+            el.classList.add('visible');
+        });
+    }
+
+    /* ================= СНЕЖИНКИ НА ВСЕХ БЕЛЫХ БЛОКАХ ================= */
+    function initSnow() {
+        const wrapper = document.getElementById('snowWrapper');
+        if (!wrapper) return;
+
+        const canvas = document.createElement('canvas');
+        canvas.className = 'snow-canvas';
+        wrapper.insertBefore(canvas, wrapper.firstChild);
+        const ctx = canvas.getContext('2d');
+
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        let W = 0, H = 0;
+        let flakes = [];
+        let flakesReady = false;
+        let isVisible = true;
+
+        function resize() {
+            const rect = wrapper.getBoundingClientRect();
+            W = Math.max(1, Math.round(rect.width));
+            H = Math.max(1, Math.round(rect.height));
+            canvas.width  = W * DPR;
+            canvas.height = H * DPR;
+            canvas.style.width  = W + 'px';
+            canvas.style.height = H + 'px';
+            ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+            if (!flakesReady && W > 2 && H > 2) {
+                createFlakes();
+                flakesReady = true;
+            }
+        }
+
+        function createFlakes() {
+            flakes = [];
+            const density = Math.max(20, Math.min(90, Math.round((W * H) / 25000)));
+
+            for (let i = 0; i < density; i++) {
+                const isSmall = Math.random() < 0.4;
+                flakes.push({
+                    x: Math.random() * W,
+                    y: Math.random() * H,
+                    size: isSmall ? 2 + Math.random() * 3 : 4 + Math.random() * 7,
+                    speedY: 0.35 + Math.random() * 1.15,
+                    drift: (Math.random() - 0.5) * 0.35,
+                    swayAmp: 0.4 + Math.random() * 1.5,
+                    swayPhase: Math.random() * Math.PI * 2,
+                    swaySpeed: 0.008 + Math.random() * 0.018,
+                    angle: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.024,
+                    alpha: isSmall ? 0.25 + Math.random() * 0.35 : 0.4 + Math.random() * 0.5
+                });
+            }
+        }
+
+        function drawFlake(f) {
+            ctx.save();
+            ctx.translate(f.x, f.y);
+            ctx.rotate(f.angle);
+            ctx.globalAlpha = f.alpha;
+            ctx.strokeStyle = '#3E8FBF';
+            ctx.lineWidth = Math.max(0.8, f.size * 0.14);
+            ctx.lineCap = 'round';
+
+            for (let i = 0; i < 6; i++) {
+                ctx.rotate(Math.PI / 3);
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(0, -f.size);
+                ctx.stroke();
+
+                const b = f.size * 0.45;
+                ctx.beginPath();
+                ctx.moveTo(0, -b);
+                ctx.lineTo( f.size * 0.30, -b - f.size * 0.26);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.moveTo(0, -b);
+                ctx.lineTo(-f.size * 0.30, -b - f.size * 0.26);
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        function tick() {
+            requestAnimationFrame(tick);
+
+            if (!isVisible) return;
+            if (W < 2 || H < 2) return;
+
+            ctx.clearRect(0, 0, W, H);
+
+            for (const f of flakes) {
+                f.y += f.speedY;
+                f.swayPhase += f.swaySpeed;
+                f.x += f.drift + Math.sin(f.swayPhase) * f.swayAmp;
+                f.angle += f.rotSpeed;
+
+                if (f.y - f.size > H) {
+                    f.y = -f.size - Math.random() * 25;
+                    f.x = Math.random() * W;
+                }
+                if (f.x < -f.size - 5) f.x = W + f.size;
+                if (f.x > W + f.size + 5) f.x = -f.size;
+
+                drawFlake(f);
+            }
+        }
+
+        if ('IntersectionObserver' in window) {
+            const visObs = new IntersectionObserver((entries) => {
+                for (const e of entries) {
+                    isVisible = e.isIntersecting;
+                }
+            }, { rootMargin: '100px' });
+            visObs.observe(wrapper);
+        }
+
+        resize();
+
+        if ('ResizeObserver' in window) {
+            const ro = new ResizeObserver(resize);
+            ro.observe(wrapper);
+        }
+        window.addEventListener('resize', resize);
+
+        requestAnimationFrame(tick);
+    }
+</script>
+
+</body>
+</html>
