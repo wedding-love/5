@@ -238,7 +238,8 @@
     /* ---- ОБЩЕЕ ДЛЯ БЛОКОВ ---- */
     .white-block,
     .location-block,
-    .timeline-block {
+    .timeline-block,
+    .dresscode-block {
         position: relative;
         z-index: 2;
         width: 100%;
@@ -254,7 +255,8 @@
 
     .white-block h2,
     .location-block h2,
-    .timeline-block h2 {
+    .timeline-block h2,
+    .dresscode-block h2 {
         font-family: 'Cormorant Garamond', Georgia, serif;
         font-size: clamp(36px, 6vw, 86px);
         font-weight: 500;
@@ -388,7 +390,7 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: clamp(14px, 3.4vh, 44px);
+        gap: clamp(8px, 1.6vh, 22px);   /* уменьшенные отступы между событиями */
         padding: 7% 8%;
         text-align: center;
         pointer-events: none;
@@ -398,14 +400,14 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 4px;
+        gap: 2px;
     }
 
     .timeline-time {
         font-family: 'Cormorant Garamond', Georgia, serif;
         font-size: clamp(26px, 4.6vw, 58px);
         font-weight: 600;
-        line-height: 1.1;
+        line-height: 1.05;
         letter-spacing: 0.08em;
         color: #3E8FBF;
         text-shadow: 0 1px 10px rgba(255, 255, 255, 0.75);
@@ -414,7 +416,7 @@
     .timeline-event {
         font-family: 'SecessionLight', Georgia, serif;
         font-size: clamp(18px, 2.8vw, 34px);
-        line-height: 1.25;
+        line-height: 1.2;
         letter-spacing: 0.02em;
         color: #3E8FBF;
         text-shadow: 0 1px 10px rgba(255, 255, 255, 0.75);
@@ -423,11 +425,42 @@
     .timeline-desc {
         font-family: 'SecessionLight', Georgia, serif;
         font-size: clamp(15px, 2.1vw, 26px);
-        line-height: 1.3;
+        line-height: 1.25;
         letter-spacing: 0.01em;
         color: #3E8FBF;
         opacity: 0.9;
         text-shadow: 0 1px 10px rgba(255, 255, 255, 0.75);
+    }
+
+    /* ================= ДРЕСС-КОД ================= */
+    .dresscode-text {
+        font-family: 'SecessionLight', Georgia, serif;
+        font-size: clamp(18px, 2.4vw, 32px);
+        line-height: 1.5;
+        color: #3E8FBF;
+        max-width: 780px;
+        margin: 0;
+    }
+
+    .palette {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: clamp(10px, 2.4vw, 26px);
+        margin-top: 6px;
+    }
+
+    .swatch {
+        width: clamp(54px, 8.5vw, 96px);
+        height: clamp(54px, 8.5vw, 96px);
+        clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        box-shadow: 0 6px 18px rgba(139, 108, 66, 0.28);
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .swatch:hover {
+        transform: translateY(-4px) scale(1.05);
     }
 
     /* ---- АНИМАЦИЯ ПОЯВЛЕНИЯ СНИЗУ ВВЕРХ ---- */
@@ -525,6 +558,22 @@
                             <span class="timeline-desc">Яркое завершение праздника</span>
                         </div>
                     </div>
+                </div>
+            </section>
+
+            <!-- ================= ДРЕСС-КОД ================= -->
+            <section class="dresscode-block">
+                <h2 class="reveal-up">Дресс-код</h2>
+                <p class="dresscode-text reveal-up delay-1">
+                    Мы будем рады, если вы поддержите цветовую гамму нашего праздника
+                    в своих нарядах — это сделает фотографии особенно тёплыми и гармоничными.
+                </p>
+                <div class="palette reveal-up delay-2">
+                    <div class="swatch" style="background:#3E8FBF;"></div>
+                    <div class="swatch" style="background:#A7C4D9;"></div>
+                    <div class="swatch" style="background:#E8DCC8;"></div>
+                    <div class="swatch" style="background:#C9B79C;"></div>
+                    <div class="swatch" style="background:#8C7B6B;"></div>
                 </div>
             </section>
 
